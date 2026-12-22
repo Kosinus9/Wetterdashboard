@@ -1,0 +1,94 @@
+LocationData – Standortdaten: 
+Stadt,                                                                                  ja
+Land,                                                                                   ja
+Region,                                                                                 ja
+geografische Koordinaten,                                                               ja
+IANA-Zeitzone                                                                           UTC (Auto-Mode vorhanden)
+Reverse Geocoding.                                                                      
+
+CurrentWeather – Aktuelle Wetterdaten: 
+Temperatur,                                                                             ja
+gefühlte Temperatur,                                                                    ja
+Luftfeuchtigkeit,                                                                       ja (relative Luftfeuchtigkeit)
+Wetterbeschreibung,                                                                     ja {
+	"0": "Clear sky",
+	"1": "Mainly clear",
+	"2": "Partly cloudy",
+	"3": "Overcast",
+	"45": "Fog",
+	"48": "Depositing rime fog",
+	"51": "Light drizzle",
+	"53": "Moderate drizzle",
+	"55": "Dense drizzle",
+	"56": "Light freezing drizzle",
+	"57": "Dense freezing drizzle",
+	"61": "Slight rain",
+	"63": "Moderate rain",
+	"65": "Heavy rain",
+	"66": "Light freezing rain",
+	"67": "Heavy freezing rain",
+	"71": "Slight snowfall",
+	"73": "Moderate snowfall",
+	"75": "Heavy snowfall",
+	"77": "Snow grains",
+	"80": "Slight rain showers",
+	"81": "Moderate rain showers",
+	"82": "Violent rain showers",
+	"85": "Slight snow showers",
+	"86": "Heavy snow showers",
+	"95": "Thunderstorm",
+	"96": "Thunderstorm with slight hail",
+	"97": "Heavy thunderstorm",
+	"99": "Thunderstorm with heavy hail"
+}
+Wettercode                                                                              ja
+Zeitstempel.                                                                            ja (ISO 8601 (z.B. 2026-12-26) oder Unix timestamp)
+
+HourlyForecast – Stundenprognose: 
+Wettervorhersage für die nächsten fünf Stunden mit Zeitstempel,                         ja
+Temperatur                                                                              ja
+Wettersymbol.                                                                           nein
+
+DailyForecast – Tagesprognose: 
+Wettervorhersage für heute und die nächsten sieben Tage mit Datum,                      ja
+Minimaltemperatur,                                                                      ja
+Maximaltemperatur                                                                       ja
+Wettersymbol.                                                                           nein (Code + Description)
+
+WeatherWarnings – Wetterwarnungen: 
+Warnmeldungen und Gefahrenstufen;                                                       nein (nur Wetter Codes)
+Unterscheidung zwischen fehlenden Daten und keinen Warnungen.                           nein
+
+AirQuality – Luftqualität: 
+Luftqualitätsindex (AQI),                                                               ja
+Bewertung                                                                               ja
+verwendeter Indexstandard.                                                              Instand European AQI / Instant U.S. AQI
+
+WindData – Winddaten: 
+Windgeschwindigkeit                                                                     ja (auch Windböen)
+Windrichtung in Grad.                                                                   ja 
+
+MoonPhase – Mondphase: 
+Aktuelle Mondphase als Bezeichnung oder Code.                                           ja
+
+SunriseData – Sonnenaufgang: 
+Zeitpunkt des Sonnenaufgangs.                                                           ja
+
+UVIndex – UV-Index: 
+UV-Index                                                                                ja
+entsprechende Bewertung.                                                                ja
+
+Systemstatus: 
+Betriebsbereitschaft des Backends                                           
+Erreichbarkeit des externen Wetterdienstes. 
+
+Stadtsuche: 
+Weltweite Stadtsuche mit mehreren Suchergebnissen und geografischen Koordinaten.        ja (z.B. Iserlohn, Iserlohn-Heide, Iserlohn-Sümmern)
+
+API-Vertrag: 
+Endpoints, 
+Anfrageparameter, 
+JSON-Datenstrukturen, 
+Einheiten, 
+Fehlercodes 
+Kennzeichnung fehlender Daten.
