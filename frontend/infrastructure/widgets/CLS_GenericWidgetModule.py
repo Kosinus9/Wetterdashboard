@@ -1,12 +1,16 @@
+from nicegui import ui
+
+
 class CLS_GenericWidgetModule:
     """Generischer grafischer Container für die Dashboard-Module."""
 
     def __init__(self):
-        pass
+        self._container = None
 
-    def mCreateContainer(self):
+    def mCreateContainer(self) -> None:
         """Erstellt den grafischen Container des Moduls."""
-        pass
+        if self._container is None:
+            self._container = ui.card()
 
     def mConfigureLayout(self, title, width, height):
         """Konfiguriert Titel und Abmessungen des Containers."""
