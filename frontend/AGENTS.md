@@ -23,11 +23,12 @@ frontend/
 │       └── CLS_GenericWidgetModule.py
 └── tests/
 ```
-Erforderliche `__init__.py`-Dateien ergänzen. Bestehende Dateien nicht ungefragt verschieben oder überschreiben.
+`__init__.py`-Dateien nur bei konkretem technischem Bedarf hinzufügen. Keine leeren `__init__.py`-Dateien vorsorglich erstellen. Bestehende Dateien nicht ungefragt verschieben oder überschreiben.
 
 ## Namenskonventionen
 - Klassen: `CLS_` + PascalCase, z. B. `CLS_DataManager`.
 - Klasseninstanzen: `cls` + PascalCase, z. B. `clsDataManager`.
+- Methoden: `m` + PascalCase ohne Unterstrich, z. B. `mReportEvent`, `mReportError`, `mExecuteCommand`. Abstrakte Methoden und ihre Implementierungen verwenden denselben Namen. Python-Spezialmethoden wie `__init__` bleiben unverändert; freie Funktionen folgen den üblichen Python-Konventionen.
 - Enums: `E_` + PascalCase; Enum-Mitglieder in Großbuchstaben. Vorgeschlagene Typen: `E_CommandType`, `E_EventType`, `E_ErrorCode`.
 - Datenstrukturen: `ST_` + PascalCase (insbesondere Dataclasses), z. B. `ST_WeatherData`.
 - Strukturinstanzen: `st` + PascalCase, z. B. `stWeatherData`.
@@ -43,7 +44,7 @@ Erforderliche `__init__.py`-Dateien ergänzen. Bestehende Dateien nicht ungefrag
 - `CLS_GUIManager`: Darstellung, Layout und Benutzerinteraktionen mit NiceGUI; keine fachliche Datenvalidierung oder Backend-Kommunikation.
 - `CLS_GenericWidgetModule`: generischer grafischer Container. Der GUI Manager verwendet ihn durch Komposition. Keine separaten Widget-Klassen für die 13 Module der V1 ohne Freigabe.
 - Ereignisse und Fehler gehen über die gemeinsame Callback-Schnittstelle an den Application Manager; dieser entscheidet über Reaktionen. Wetterdaten fließen direkt vom Communication Manager zum Data Manager und von dort zur GUI.
-- Dokumentierte Schnittstellen: `on_event`, `report_event(event)`, `report_error()` und `execute_command(command_type, data)`. Nicht bestätigte Signaturen und Typen nicht erfinden.
+- Dokumentierte Schnittstellen: `on_event`, `mReportEvent(event)`, `mReportError()` und `mExecuteCommand(command_type, data)`. Nicht bestätigte Signaturen und Typen nicht erfinden.
 
 ## Aktuelle Entwicklungsphase
 - Zunächst nur die ausdrücklich beauftragten Klassenskelette und Enum-Deklarationen erstellen, ohne Geschäftslogik. Gemäß Implementierungsplan mit `CLS_GenericManager` beginnen und Klassen einzeln bearbeiten, sofern nicht anders beauftragt.
