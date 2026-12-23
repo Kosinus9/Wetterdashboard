@@ -3,6 +3,9 @@
 ## Geltungsbereich
 Diese Anweisungen gelten für `frontend/` und dessen Unterverzeichnisse. Die Backend-Architektur bleibt unverändert. Die Notion-Dokumentation ist die fachliche Referenz.
 
+## Schutz der Anweisungsdatei
+- Codex darf `AGENTS.md` ausschließlich lesen, niemals erstellen, ändern, umbenennen oder löschen. Änderungen an dieser Datei erfolgen ausschließlich durch Yannick oder durch einen von ihm ausdrücklich beauftragten Assistenten außerhalb von Codex. Bei Änderungsbedarf nur einen Vorschlag melden.
+
 ## Projektstruktur
 ```text
 frontend/
@@ -30,8 +33,10 @@ frontend/
 - Klasseninstanzen: `cls` + PascalCase, z. B. `clsDataManager`.
 - Methoden: `m` + PascalCase ohne Unterstrich, z. B. `mReportEvent`, `mReportError`, `mExecuteCommand`. Abstrakte Methoden und ihre Implementierungen verwenden denselben Namen. Python-Spezialmethoden wie `__init__` bleiben unverändert; freie Funktionen folgen den üblichen Python-Konventionen.
 - Enums: `E_` + PascalCase; Enum-Mitglieder in Großbuchstaben. Vorgeschlagene Typen: `E_CommandType`, `E_EventType`, `E_ErrorCode`.
+- Enum-Variablen, Attribute und Parameter: `e` + PascalCase, z. B. `eCommandType`, `eEventType`.
 - Datenstrukturen: `ST_` + PascalCase (insbesondere Dataclasses), z. B. `ST_WeatherData`.
-- Strukturinstanzen: `st` + PascalCase, z. B. `stWeatherData`.
+- Strukturinstanzen, Attribute und Parameter: `st` + PascalCase, z. B. `stWeatherData`, `stData`.
+- Die Namenskonventionen gelten bei jeder neuen Deklaration und bei allen zugehörigen Verwendungen. Klasseninstanz-Parameter folgen ebenfalls dem Präfix `cls`. Bei unklaren Typen keine Präfixe oder Typen erfinden, sondern nachfragen.
 - Python-Dateien tragen exakt den Namen des enthaltenen Typs, einschließlich Präfix. Technische Dateien wie `main.py` und `__init__.py` behalten ihre üblichen Namen.
 - Schichtverzeichnisse klein schreiben; `DUT`, `ENUM`, `STRUCT` groß schreiben.
 - Dokumentation auf Deutsch; bestehende englische technische Bezeichner beibehalten. Nicht festgelegte Namenskonventionen vor ihrer verbindlichen Einführung abstimmen.
@@ -44,7 +49,7 @@ frontend/
 - `CLS_GUIManager`: Darstellung, Layout und Benutzerinteraktionen mit NiceGUI; keine fachliche Datenvalidierung oder Backend-Kommunikation.
 - `CLS_GenericWidgetModule`: generischer grafischer Container. Der GUI Manager verwendet ihn durch Komposition. Keine separaten Widget-Klassen für die 13 Module der V1 ohne Freigabe.
 - Ereignisse und Fehler gehen über die gemeinsame Callback-Schnittstelle an den Application Manager; dieser entscheidet über Reaktionen. Wetterdaten fließen direkt vom Communication Manager zum Data Manager und von dort zur GUI.
-- Dokumentierte Schnittstellen: `on_event`, `mReportEvent(event)`, `mReportError()` und `mExecuteCommand(command_type, data)`. Nicht bestätigte Signaturen und Typen nicht erfinden.
+- Dokumentierte Schnittstellen: `on_event`, `mReportEvent(event)`, `mReportError()` und `mExecuteCommand(eCommandType, stData)`. Nicht bestätigte Signaturen und Typen nicht erfinden.
 
 ## Aktuelle Entwicklungsphase
 - Zunächst nur die ausdrücklich beauftragten Klassenskelette und Enum-Deklarationen erstellen, ohne Geschäftslogik. Gemäß Implementierungsplan mit `CLS_GenericManager` beginnen und Klassen einzeln bearbeiten, sofern nicht anders beauftragt.
