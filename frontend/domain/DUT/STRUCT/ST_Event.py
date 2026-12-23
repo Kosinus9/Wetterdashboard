@@ -10,6 +10,6 @@ from domain.DUT.ENUM.E_EventType        import E_EventType
 class ST_Event:
     """Ereignis mit Quelle, Ereignisart und optionalen Daten."""
 
-    eSource:           E_EventSource
-    eEventType:        E_EventType
-    data:              Any = None
+    eSource:           E_EventSource  # Manager, der das Ereignis meldet
+    eEventType:        E_EventType    # Art des gemeldeten Ereignisses
+    data:              Any = None     # Optionale Ereignisdaten

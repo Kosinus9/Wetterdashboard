@@ -8,5 +8,5 @@ from domain.DUT.ENUM.E_CommandType      import E_CommandType
 class ST_Command:
     """Befehl mit optionalen Daten."""
 
-    eCommandType:   E_CommandType
-    data:           Any = None
+    eCommandType:   E_CommandType  # Art des auszuführenden Befehls
+    data:           Any = None     # Optionale Befehlsdaten
