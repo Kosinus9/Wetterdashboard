@@ -8,6 +8,6 @@ class CLS_DataManager(CLS_GenericManager):
     def __init__(self, on_event):
         super().__init__(on_event)
 
-    def mExecuteCommand(self, stCommand): # ST_Command : eCommandType and stData
+    def mExecuteCommand(self, stCommand): # ST_Command :
         """Führt einen Befehl aus."""
         pass

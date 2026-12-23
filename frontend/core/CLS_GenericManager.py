@@ -1,4 +1,8 @@
-from abc import ABC, abstractmethod # ABC = Abstract Base Class 
+from abc                            import ABC, abstractmethod # ABC = Abstract Base Class 
+from domain.DUT.ENUM.E_EventType    import E_EventType
+from domain.DUT.STRUCT.ST_Command   import ST_Command
+from domain.DUT.STRUCT.ST_Error     import ST_Error
+from domain.DUT.STRUCT.ST_Event     import ST_Event
 
 
 class CLS_GenericManager(ABC):
@@ -7,15 +11,21 @@ class CLS_GenericManager(ABC):
     def __init__(self, on_event):
         self._on_event = on_event
 
-    def mReportEvent(self, eEventType):
-        """Meldet ein Ereignis über on_event an den Application Manager."""
-        pass
+    def mReportEvent(self, stEvent: ST_Event) -> None:
+        """Leitet das Ereignis unverändert an den Application Manager weiter."""
+        self._on_event(stEvent)
 
-    def mReportError(self):
-        """Meldet einen Fehler an den Application Manager."""
-        pass
+    def mReportError(self, stError: ST_Error) -> None:
+        """Meldet den Fehler als Ereignis mit seiner ursprünglichen Quelle."""
+        stEvent = ST_Event(
+                            eSource     = stError.eSource,
+                            eEventType  = E_EventType.ERROR_OCCURRED,
+                            data        = stError
+                            )
+
+        self.mReportEvent(stEvent)
 
     @abstractmethod
-    def mExecuteCommand(self, eCommandType, stData):
+    def mExecuteCommand(self, stCommand: ST_Command) -> None:
         """Führt einen Befehl aus."""
         pass
