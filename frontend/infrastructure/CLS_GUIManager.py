@@ -7,7 +7,8 @@ class CLS_GUIManager(CLS_GenericManager):
 
     def __init__(self, on_event):
         super().__init__(on_event)
+        self.clsGenericWidgetModule = CLS_GenericWidgetModule()
 
-    def mExecuteCommand(self, command_type, data):
+    def mExecuteCommand(self, eCommandType, stData):
         """Führt einen Befehl aus."""
         pass
