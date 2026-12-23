@@ -49,7 +49,7 @@ frontend/
 - `CLS_GUIManager`: Darstellung, Layout und Benutzerinteraktionen mit NiceGUI; keine fachliche Datenvalidierung oder Backend-Kommunikation.
 - `CLS_GenericWidgetModule`: generischer grafischer Container. Der GUI Manager verwendet ihn durch Komposition. Keine separaten Widget-Klassen für die 13 Module der V1 ohne Freigabe.
 - Ereignisse und Fehler gehen über die gemeinsame Callback-Schnittstelle an den Application Manager; dieser entscheidet über Reaktionen. Wetterdaten fließen direkt vom Communication Manager zum Data Manager und von dort zur GUI.
-- Dokumentierte Schnittstellen: `on_event`, `mReportEvent(event)`, `mReportError()` und `mExecuteCommand(eCommandType, stData)`. Nicht bestätigte Signaturen und Typen nicht erfinden.
+- Dokumentierte Schnittstellen: `on_event`, `mReportEvent(eEventType)`, `mReportError()` und `mExecuteCommand(eCommandType, stData)`. Nicht bestätigte Signaturen und Typen nicht erfinden.
 
 ## Aktuelle Entwicklungsphase
 - Zunächst nur die ausdrücklich beauftragten Klassenskelette und Enum-Deklarationen erstellen, ohne Geschäftslogik. Gemäß Implementierungsplan mit `CLS_GenericManager` beginnen und Klassen einzeln bearbeiten, sofern nicht anders beauftragt.
