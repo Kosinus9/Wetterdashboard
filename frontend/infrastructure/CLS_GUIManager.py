@@ -5,6 +5,9 @@ from .widgets.CLS_GenericWidgetModule import CLS_GenericWidgetModule
 class CLS_GUIManager(CLS_GenericManager):
     """Verwaltet Layout und Benutzerinteraktionen und enthält per Komposition Instanzen von CLS_GenericWidgetModule."""
 
+    def __init__(self, on_event):
+        super().__init__(on_event)
+
     def mExecuteCommand(self, command_type, data):
         """Führt einen Befehl aus."""
         pass
