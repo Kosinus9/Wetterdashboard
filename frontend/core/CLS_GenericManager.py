@@ -1,18 +1,21 @@
-from abc import ABC, abstractmethod
+from abc import ABC, abstractmethod # ABC = Abstract Base Class 
 
 
 class CLS_GenericManager(ABC):
     """Gemeinsame Basis für Kommunikation, Datenverwaltung und GUI."""
 
-    def report_event(self, event):
+    def __init__(self, on_event):
+        self._on_event = on_event
+
+    def mReportEvent(self, event):
         """Meldet ein Ereignis über on_event an den Application Manager."""
         pass
 
-    def report_error(self):
+    def mReportError(self):
         """Meldet einen Fehler an den Application Manager."""
         pass
 
     @abstractmethod
-    def execute_command(self, command_type, data):
+    def mExecuteCommand(self, command_type, data):
         """Führt einen Befehl aus."""
         pass
