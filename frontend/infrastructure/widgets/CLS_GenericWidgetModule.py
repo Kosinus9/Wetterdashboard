@@ -1,3 +1,5 @@
+import logging
+
 from typing   import Any
 from nicegui  import ui
 
@@ -69,6 +71,15 @@ class CLS_GenericWidgetModule:
         pass
 
 #######################################################################
-# Aktualisiert die Werte der vorhandenen Anzeigefelder
-    def mUpdateData(self, data):
-        pass
+# Aktualisiert bekannte Felder und protokolliert unbekannte Feldnamen
+    def mUpdateData(self, field_updates: dict[str, Any]) -> None:
+        
+        for field_name, value in field_updates.items():
+            if field_name not in self._fields:
+                logging.warning("Unbekanntes Anzeigefeld: %s", field_name)
+                continue                        # Überspringt nur das unbekannte Feld
+
+            field    = self._fields[field_name]
+            element  = field["element"]
+            callback = field["update"]
+            callback(element, value)            # Aktualisiert das Element über seinen gespeicherten Callback
