@@ -34,12 +34,9 @@ class CLS_Logger:
     def mLog(self, source: str, level: str, message: str) -> None:
     
         levels = {
-                    "DEBUG":      logging.DEBUG,
-                    "INFO":       logging.INFO,
-                    "WARNING":    logging.WARNING,
-                    "ERROR":      logging.ERROR,
-                    "CRITICAL":   logging.CRITICAL,
-                }
+                    "DEBUG":      logging.DEBUG,"INFO":       logging.INFO,
+                    "WARNING":    logging.WARNING,"ERROR":      logging.ERROR, "CRITICAL":   logging.CRITICAL,
+                 }
         
         display_level    = str(level)
         log_level        = levels.get(display_level)
@@ -80,7 +77,7 @@ class CLS_Logger:
         # Windows erfordert vor dem Umbenennen einen geschlossenen Dateihandler
         clsHandler        = self._clsHandler
         clsHandler.close()
-        
+
         while True:
             suffix = f"_{counter}" if counter else ""
             clsArchive = clsLogFile.with_name(f"{archive_stem}{suffix}{clsLogFile.suffix}")
