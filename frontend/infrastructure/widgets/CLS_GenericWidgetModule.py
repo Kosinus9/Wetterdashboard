@@ -2,13 +2,15 @@ import logging
 
 from typing   import Any
 from nicegui  import ui
+from infrastructure.CLS_Logger import CLS_Logger
 
 """ 
 Bereitet die Referenzen vor, ohne UI-Elemente zu erzeugen 
 """
 class CLS_GenericWidgetModule:
   
-    def __init__(self):
+    def __init__(self, clsLogger: CLS_Logger):
+        self._clsLogger = clsLogger             # Gemeinsamer Logger des GUI-Managers
         self._container = None                  # Referenz auf die NiceGUI-Karte
         self._title     = None                  # Referenz auf das Titelelement
         self._fields    = {}                    # Speichert Element und Callback je Feldname

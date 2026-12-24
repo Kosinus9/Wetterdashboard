@@ -11,7 +11,7 @@ class CLS_GUIManager(CLS_GenericManager):
 
     def __init__(self, on_event, clsLogger: CLS_Logger):
         super().__init__(on_event, clsLogger)
-        self.clsGenericWidgetModule = CLS_GenericWidgetModule()
+        self.clsGenericWidgetModule = CLS_GenericWidgetModule(self._clsLogger)
 
 #######################################################################
 # Führt einen Befehl aus
