@@ -66,9 +66,22 @@ class CLS_GenericWidgetModule:
             }
 
 #######################################################################
-# Entfernt ein vorhandenes Anzeigefeld
-    def mRemoveField(self, field_name):
-        pass
+# Entfernt einzelne oder mehrere Anzeigefelder und behält Container und Titel bei
+    def mRemoveField(self, field_names: str | list[str]) -> None:
+        
+        if isinstance(field_names, str):
+            field_names = [field_names]         # Verarbeitet auch einen einzelnen Namen als Liste
+
+        for field_name in field_names:
+            if field_name not in self._fields:
+                logging.warning("Unbekanntes Anzeigefeld: %s", field_name)
+                continue                        # Überspringt nur das unbekannte Feld
+
+            field   = self._fields[field_name]
+            element = field["element"]
+
+            element.delete()                    # Entfernt das grafische Element aus der Karte
+            del self._fields[field_name]        # Löscht den Eintrag erst nach erfolgreichem Entfernen
 
 #######################################################################
 # Aktualisiert bekannte Felder und protokolliert unbekannte Feldnamen
