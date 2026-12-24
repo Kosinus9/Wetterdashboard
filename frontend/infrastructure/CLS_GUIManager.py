@@ -16,3 +16,8 @@ class CLS_GUIManager(CLS_GenericManager):
 # Führt einen Befehl aus
     def mExecuteCommand(self, stCommand: ST_Command): # ST_Command : eCommandType and stData
         pass
+
+#######################################################################
+# Aktualisiert den Text eines vorhandenen Anzeigeelements
+    def mUpdateText(self, element, value) -> None: 
+        element.set_text(value)                 # Behält das bestehende Textelement bei

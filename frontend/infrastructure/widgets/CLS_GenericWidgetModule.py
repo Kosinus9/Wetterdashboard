@@ -1,4 +1,5 @@
-from nicegui import ui
+from typing   import Any
+from nicegui  import ui
 
 """ 
 Bereitet die Referenzen vor, ohne UI-Elemente zu erzeugen 
@@ -7,7 +8,8 @@ class CLS_GenericWidgetModule:
   
     def __init__(self):
         self._container = None                  # Referenz auf die NiceGUI-Karte
-        self._title = None                      # Referenz auf das Titelelement
+        self._title     = None                  # Referenz auf das Titelelement
+        self._fields    = {}                    # Speichert Element und Callback je Feldname
         
 #######################################################################
 # Erstellt den grafischen Container des Moduls
@@ -36,9 +38,30 @@ class CLS_GenericWidgetModule:
             self._title.set_text(title)         # Ändert nur den Text des vorhandenen Labels
 
 #######################################################################
-# Fügt dem Modul ein neues Anzeigefeld hinzu
-    def mAddField(self, field_name, value):
-        pass
+# Erstellt ein Anzeigefeld oder aktualisiert seinen Wert
+    def mAddField(
+                    self,
+                    field_name:       str,
+                    element_type,
+                    update_callback,
+                    value:            Any = None
+                    ) -> None:
+        
+        self.mCreateContainer()
+
+        if field_name in self._fields:
+            field    = self._fields[field_name]
+            element  = field["element"]
+            callback = field["update"]
+            callback(element, value)            # Verwendet den beim Anlegen gespeicherten Callback
+        else:
+            with self._container:               # Erstellt das neue Feld innerhalb der Karte
+                element = element_type(value)
+
+            self._fields[field_name] = {
+                "element": element,
+                "update": update_callback
+            }
 
 #######################################################################
 # Entfernt ein vorhandenes Anzeigefeld
