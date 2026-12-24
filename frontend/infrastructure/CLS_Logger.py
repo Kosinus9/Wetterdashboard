@@ -24,7 +24,7 @@ class CLS_Logger:
 
 #######################################################################
 # Protokolliert eine Nachricht mit dem angegebenen Schweregrad und der Quelle
-    def mLog(self, source, level, message) -> None:
+    def mLog(self, source: str, level: str, message: str) -> None:
     
         levels = {
                     "DEBUG":      logging.DEBUG,
