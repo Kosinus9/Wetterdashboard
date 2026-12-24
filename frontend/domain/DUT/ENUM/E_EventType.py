@@ -1,8 +1,9 @@
 from enum import Enum
 
-
+"""
+Ereignisarten des Frontends
+"""
 class E_EventType(Enum):
-    """Ereignisarten des Frontends."""
 
     INITIALIZED                 = 1   # Initialisierung abgeschlossen
     CONNECTION_ESTABLISHED      = 2   # Verbindung zum Backend hergestellt

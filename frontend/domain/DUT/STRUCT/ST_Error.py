@@ -1,15 +1,15 @@
 from dataclasses                        import dataclass
 from datetime                           import datetime
-
 from domain.DUT.ENUM.E_ErrorCode        import E_ErrorCode
 from domain.DUT.ENUM.E_ErrorSeverity    import E_ErrorSeverity
 from domain.DUT.ENUM.E_Source           import E_Source
 
-
+"""
+Fehlermeldung mit Quelle, Fehlercode, Beschreibung, Schweregrad und Zeitstempel
+"""
 @dataclass
 class ST_Error:
-    """Fehlermeldung mit Quelle, Fehlercode, Beschreibung, Schweregrad und Zeitstempel."""
-
+    
     eSource:           E_Source         # Manager, der den Fehler meldet
     eErrorCode:        E_ErrorCode      # Code zur Einordnung des Fehlers
     description:       str              # Beschreibung des Fehlers

@@ -1,8 +1,9 @@
 from enum import Enum
 
-
+"""
+Informationsquellen des Frontends
+"""
 class E_Source(Enum):
-    """Informationsquellen des Frontends."""
 
     APPLICATION_MANAGER     = 1  # Information aus der Anwendungssteuerung
     COMMUNICATION_MANAGER   = 2  # Information aus der Backend-Kommunikation

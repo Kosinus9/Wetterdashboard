@@ -1,8 +1,9 @@
 from enum import Enum
 
-
+"""
+Befehlsarten des Frontends
+"""
 class E_CommandType(Enum):
-    """Befehlsarten des Frontends."""
 
     INITIALIZE             = 1   # Manager initialisieren
     CHECK_CONNECTION       = 2   # Verbindung zum Backend prüfen

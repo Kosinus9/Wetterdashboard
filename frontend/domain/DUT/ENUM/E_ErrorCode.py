@@ -1,8 +1,9 @@
 from enum import Enum
 
-
+"""
+Fehlercodes des Frontends
+"""
 class E_ErrorCode(Enum):
-    """Fehlercodes des Frontends."""
 
     NO_ERROR                    = 0   # Kein Fehler
     BACKEND_UNAVAILABLE         = 1   # Backend nicht erreichbar
