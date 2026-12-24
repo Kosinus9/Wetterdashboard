@@ -1,6 +1,6 @@
-from typing   import Any
-from nicegui  import ui
-from infrastructure.CLS_Logger import CLS_Logger
+from typing                     import Any
+from nicegui                    import ui
+from infrastructure.CLS_Logger  import CLS_Logger
 
 """ 
 Bereitet die Referenzen vor, ohne UI-Elemente zu erzeugen 

@@ -1,15 +1,15 @@
 import logging
 import os
-from datetime import datetime
-from threading import Lock
-from   pathlib import Path
+from datetime       import datetime
+from threading      import Lock
+from pathlib        import Path
 
 """
 Verwaltet die Dateiprotokollierung für das Wetterdashboard
 """
 class CLS_Logger:
 
-    _MAX_BYTES = 5 * 1024 * 1024
+    _MAX_BYTES            = 5 * 1024 * 1024
 
     def __init__(self, log_file_path: str):
         """
@@ -22,9 +22,9 @@ class CLS_Logger:
         self._clsLogger   = logging.Logger(__name__, level=logging.DEBUG)
         clsHandler        = logging.FileHandler(clsLogFile, mode="a", encoding="utf-8")
         clsHandler.setFormatter(logging.Formatter(
-                                                "%(asctime)s | %(display_level)s | %(source)s | %(message)s",
-                                                datefmt="%Y-%m-%d %H:%M:%S"
-                                                ))
+                                                    "%(asctime)s | %(display_level)s | %(source)s | %(message)s",
+                                                    datefmt="%Y-%m-%d %H:%M:%S"
+                                                  ))
         self._clsLogger.addHandler(clsHandler)
         self._clsHandler = clsHandler
         self._clsWriteLock = Lock()
@@ -34,12 +34,14 @@ class CLS_Logger:
     def mLog(self, source: str, level: str, message: str) -> None:
     
         levels = {
-                    "DEBUG":      logging.DEBUG,"INFO":       logging.INFO,
-                    "WARNING":    logging.WARNING,"ERROR":      logging.ERROR, "CRITICAL":   logging.CRITICAL,
+                    "DEBUG":        logging.DEBUG,  "INFO":     logging.INFO,
+                    "WARNING":      logging.WARNING,"ERROR":    logging.ERROR, 
+                    "CRITICAL":     logging.CRITICAL,
                  }
+
         
-        display_level    = str(level)
-        log_level        = levels.get(display_level)
+        display_level     = str(level)
+        log_level         = levels.get(display_level)
 
         if log_level is None:
             log_level     = logging.WARNING         # Gibt unbekannte Level als Warnung weiter
@@ -90,6 +92,6 @@ class CLS_Logger:
                     clsLogFile.unlink()
                 break
             except FileExistsError:
-                counter += 1
+                counter   += 1
 
         # Im Anhängemodus öffnet der Handler die aktive Datei beim Schreiben neu
