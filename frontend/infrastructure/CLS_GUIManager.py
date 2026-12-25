@@ -24,13 +24,12 @@ class CLS_GUIManager(CLS_GenericManager):
 
     def __init__(self, on_event, clsLogger: CLS_Logger):
         super().__init__(on_event, clsLogger)
-        backgroundPath                  = Path(__file__).resolve().parents[2] / "Background "
+        backgroundPath                  = Path(__file__).resolve().parents[2] / "background "
         app.add_static_files('/backgrounds', str(backgroundPath))
         self._mainContainer             = None
         self.clsWeatherSummaryModule    = CLS_GenericWidgetModule(self._clsLogger)
         self.clsTestModule              = CLS_GenericWidgetModule(self._clsLogger)
         
-
 #######################################################################
 # Führt einen Befehl aus
     def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
@@ -49,6 +48,7 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
+        self.mUpdateBackground(E_WeatherBackground.RAINY)
         self.mWeatherSummary()
         self.mWeatherSummary_()
 
@@ -99,16 +99,30 @@ class CLS_GUIManager(CLS_GenericManager):
     def mUpdateBackground(self,eWeatherBackground: E_WeatherBackground) -> None:
         match eWeatherBackground:
             case E_WeatherBackground.SUNNY:
-                ui.add_head_html('<style>body { background-image: url(""); background-size: cover; }</style>')
+                image = "Sunny.png"
             case E_WeatherBackground.CLOUDY:    
-                ui.add_head_html('<style>body { background-image: url(""); background-size: cover; }</style>')
+                image = "Cloudy.png"
             case E_WeatherBackground.RAINY:
-                ui.add_head_html('<style>body { background-image: url(""); background-size: cover; }</style>')
+                image = "Rainy.png"
             case E_WeatherBackground.SNOWY:
-                ui.add_head_html('<style>body { background-image: url(""); background-size: cover; }</style>')
+                image = "Snowy.png"
             case E_WeatherBackground.NIGHT:
-                ui.add_head_html('<style>body { background-image: url(""); background-size: cover; }</style>')
-        
+                image = "Night.png"
+            case _:
+                return
+            
+        ui.query('body').style( f'background-image: url("/backgrounds/{image}");'
+                                'background-size: cover;'
+                                'background-position: center;'
+                                'background-repeat: no-repeat;'
+                                'background-attachment: fixed;'
+                                'min-height: 100vh;'
+                            )
+
+
+
+
+
 
 
 
