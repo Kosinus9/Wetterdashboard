@@ -31,7 +31,7 @@ class CLS_ApplicationManager:
 
 #######################################################################
 #
-def mInitialize(self) -> None:
-    stcommandGuiManager = ST_Command(command_type = E_CommandType.INITIALIZE_DASHBOARD, data = None)
-    self.clsGUIManager.mExecuteCommand(stcommandGuiManager)
+    def mInitialize(self) -> None:
+        stcommandGuiManager = ST_Command(eCommandType = E_CommandType.INITIALIZE, data = None)
+        self.clsGUIManager.mExecuteCommand(stcommandGuiManager)
     

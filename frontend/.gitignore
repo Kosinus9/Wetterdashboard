@@ -4,4 +4,3 @@
 # Python
 .venv/
 __pycache__/
-*.log
