@@ -3,9 +3,17 @@ from application.CLS_DataManager              import CLS_DataManager
 from infrastructure.CLS_CommunicationManager  import CLS_CommunicationManager
 from infrastructure.CLS_GUIManager            import CLS_GUIManager
 from infrastructure.CLS_Logger                import CLS_Logger
+from domain.DUT.ENUM.E_CommandType            import E_CommandType
+from domain.DUT.STRUCT.ST_Command             import ST_Command
 
 """
 Koordiniert Initialisierung, Ereignisse, Befehle und periodische Aktualisierungen
+
+#######################################################################
+#
+def mTemplate(self) -> None:
+    pass
+    
 """
 class CLS_ApplicationManager:
     
@@ -20,3 +28,10 @@ class CLS_ApplicationManager:
 # Coordinates events from Communication, Data, and GUI Managers
     def mOnEvent(self, eEventType):
         pass
+
+#######################################################################
+#
+def mInitialize(self) -> None:
+    stcommandGuiManager = ST_Command(command_type = E_CommandType.INITIALIZE_DASHBOARD, data = None)
+    self.clsGUIManager.mExecuteCommand(stcommandGuiManager)
+    

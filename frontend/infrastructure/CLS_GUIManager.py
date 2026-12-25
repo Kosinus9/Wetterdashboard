@@ -1,8 +1,11 @@
-from core.CLS_GenericManager            import CLS_GenericManager
-from .widgets.CLS_GenericWidgetModule   import CLS_GenericWidgetModule
-from domain.DUT.STRUCT.ST_Command       import ST_Command
-from infrastructure.CLS_Logger          import CLS_Logger
-from nicegui                            import ui
+from core.CLS_GenericManager                import CLS_GenericManager
+from .widgets.CLS_GenericWidgetModule       import CLS_GenericWidgetModule
+from domain.DUT.STRUCT.ST_Command           import ST_Command
+from infrastructure.CLS_Logger              import CLS_Logger
+from nicegui                                import ui
+from domain.DUT.ENUM.E_CommandType          import E_CommandType
+from domain.DUT.STRUCT.ST_Command           import ST_Command
+
 """ 
 Verwaltet Layout und Benutzerinteraktionen 
 und enthält per Komposition Instanzen von CLS_GenericWidgetModule 
@@ -22,8 +25,12 @@ class CLS_GUIManager(CLS_GenericManager):
 
 #######################################################################
 # Führt einen Befehl aus
-    def mExecuteCommand(self, stCommand: ST_Command): # ST_Command : eCommandType and stData
-        pass
+    def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
+        match stCommand.command_type:
+            case E_CommandType.INITIALIZE_DASHBOARD:
+                self.mCreateDashboard()
+            case _:
+                self._clsLogger.mLog("Unbekannter Befehl: {}".format(stCommand.command_type))
 
 #######################################################################
 # Aktualisiert den Text eines vorhandenen Anzeigeelements
