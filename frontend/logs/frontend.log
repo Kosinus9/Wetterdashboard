@@ -1,2 +1,18 @@
 2026-12-25 11:37:02 | WARNING | CLS_GenericWidgetModule.mUpdateData | Unbekanntes Anzeigefeld: temp
 2026-12-25 11:37:03 | WARNING | CLS_GenericWidgetModule.mUpdateData | Unbekanntes Anzeigefeld: temp
+2026-12-25 22:36:47 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:36:48 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:36:49 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:38:49 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:38:51 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:38:51 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:38:59 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:39:00 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\dataBackendSimulation\weather_data.json
+2026-12-25 22:39:04 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weather_data.json
+2026-12-25 22:39:04 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weather_data.json
+2026-12-25 22:40:10 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weather_data_.json
+2026-12-25 22:40:11 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weather_data_.json
+2026-12-25 22:40:13 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weather_data_test.json
+2026-12-25 22:40:14 | ERROR | CLS_DataManager.mReceiveData | JSON-Datei fehlt oder ist leer: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weather_data_test.json
+2026-12-25 22:41:08 | INFO | CLS_DataManager.mReceiveData | JSON-Datei erfolgreich gelesen: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weatherData_test.json
+2026-12-25 22:41:09 | INFO | CLS_DataManager.mReceiveData | JSON-Datei erfolgreich gelesen: E:\Skool\Master_AKI\1_Semerster\PKI\3_Wetterdashboard\frontend\tests\dataBackendSimulation\weatherData_test.json
