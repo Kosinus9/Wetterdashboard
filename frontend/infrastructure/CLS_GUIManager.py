@@ -3,6 +3,7 @@ from .widgets.CLS_GenericWidgetModule       import CLS_GenericWidgetModule
 from infrastructure.CLS_Logger              import CLS_Logger
 from nicegui                                import ui
 from nicegui                                import app
+from pathlib                                import Path
 from domain.DUT.STRUCT.ST_Command           import ST_Command
 from domain.DUT.ENUM.E_WeatherBackground    import E_WeatherBackground
 from domain.DUT.ENUM.E_CommandType          import E_CommandType
@@ -23,9 +24,12 @@ class CLS_GUIManager(CLS_GenericManager):
 
     def __init__(self, on_event, clsLogger: CLS_Logger):
         super().__init__(on_event, clsLogger)
+        backgroundPath                  = Path(__file__).resolve().parents[2] / "Background "
+        app.add_static_files('/backgrounds', str(backgroundPath))
+        self._mainContainer             = None
         self.clsWeatherSummaryModule    = CLS_GenericWidgetModule(self._clsLogger)
         self.clsTestModule              = CLS_GenericWidgetModule(self._clsLogger)
-        self._mainContainer             = None
+        
 
 #######################################################################
 # Führt einen Befehl aus
@@ -44,7 +48,6 @@ class CLS_GUIManager(CLS_GenericManager):
 #######################################################################
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
-        self.mUpdateBackground()
         self.mCreateMainContainer()
         self.mWeatherSummary()
         self.mWeatherSummary_()
@@ -68,8 +71,14 @@ class CLS_GUIManager(CLS_GenericManager):
                                                     update_callback    = self.mUpdateText, 
                                                     value              = "Temperatur: 20°C"
                                                     )
-
-            self.clsWeatherSummaryModule.mUpdateData( field_updates  = { "temperature": "Temperatur: 22°C"})
+            
+            self.clsWeatherSummaryModule.mAddField( field_name         = "wind_speed", 
+                                                    element_type       = ui.label,
+                                                    update_callback    = self.mUpdateText, 
+                                                    value              = "Windgeschwindigkeit: 10 km/h"
+                                                    )
+            
+           # self.clsWeatherSummaryModule.mUpdateData( field_updates  = { "temperature": "Temperatur: 22°C"})
 
 #######################################################################
 # Modul Wetterzusammenfassung
@@ -100,5 +109,12 @@ class CLS_GUIManager(CLS_GenericManager):
             case E_WeatherBackground.NIGHT:
                 ui.add_head_html('<style>body { background-image: url(""); background-size: cover; }</style>')
         
+
+
+
+
+
+
+
 
     

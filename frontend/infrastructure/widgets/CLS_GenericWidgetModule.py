@@ -17,7 +17,12 @@ class CLS_GenericWidgetModule:
 # Erstellt den grafischen Container des Moduls
     def mCreateContainer(self) -> None:
         if self._container is None:             # Verhindert doppelte Karten bei erneutem Aufruf
-            self._container = ui.card()         # Erstellt die Karte als Container für das Modul
+            self._container = ui.card().style(
+                                                'background: rgba(255, 255, 255, 0.25);'
+                                                'backdrop-filter: blur(10px);'
+                                                'box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);'
+                                                'border-radius: 15px;'
+                                                'padding: 20px;')   
 
 #######################################################################
 # Konfiguriert den Titel und die Abmessungen des Containers
