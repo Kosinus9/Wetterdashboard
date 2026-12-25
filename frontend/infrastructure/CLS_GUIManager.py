@@ -27,6 +27,11 @@ class CLS_GUIManager(CLS_GenericManager):
         backgroundPath                  = Path(__file__).resolve().parents[1] / "background"
         app.add_static_files('/background', str(backgroundPath))
         self._mainContainer             = None
+        self._headerContainer           = None
+        self._leftContainer             = None
+        self._centerContainer           = None
+        self._rightContainer            = None
+
         self.clsWeatherSummaryModule    = CLS_GenericWidgetModule(self._clsLogger)
         self.clsTestModule              = CLS_GenericWidgetModule(self._clsLogger)
         
@@ -48,7 +53,7 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
-        self.mUpdateBackground(E_WeatherBackground.RAINY)
+        self.mUpdateBackground(E_WeatherBackground.CLOUDY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
         self.mWeatherSummary()
         self.mWeatherSummary_()
 
@@ -56,9 +61,7 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt den Hauptcontainer für das Dashboard
     def mCreateMainContainer(self) -> None:
         if self._mainContainer is None:
-            self._mainContainer = ui.grid().classes(
-            'w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-        )
+            self._mainContainer = ui.grid().classes('w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3')
 
 #######################################################################
 # Modul Wetterzusammenfassung
@@ -111,13 +114,13 @@ class CLS_GUIManager(CLS_GenericManager):
             case _:
                 return
             
-        ui.query('body').style( f'background-image: url("/background/{image}");'
-                                'background-size: cover;'
-                                'background-position: center;'
-                                'background-repeat: no-repeat;'
-                                'background-attachment: fixed;'
-                                'min-height: 100vh;'
-                            )
+        ui.query('body').style( f'background-image:      url("/background/{image}");'
+                                'background-size:        cover;'
+                                'background-position:    center;'
+                                'background-repeat:      no-repeat;'
+                                'background-attachment:  fixed;'
+                                'min-height:             100vh;'
+                                )
 
 
 
