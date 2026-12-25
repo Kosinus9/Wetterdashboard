@@ -126,7 +126,6 @@ class CLS_GUIManager(CLS_GenericManager):
                                           value              = "Welt: 20°C"
                                           )
             
-
 #######################################################################
 # Modul Wetterzusammenfassung
     def mCenter(self) -> None:
