@@ -1,6 +1,8 @@
 from core.CLS_GenericManager        import CLS_GenericManager
-from domain.DUT.STRUCT.ST_Command   import ST_Command
 from infrastructure.CLS_Logger      import CLS_Logger
+from domain.DUT.ENUM.E_CommandType  import E_CommandType
+from domain.DUT.STRUCT.ST_Command   import ST_Command
+
 
 """ 
 Prüft den HTTP-Status und gibt Rohdaten unverändert an den Data Manager weiter 
@@ -12,5 +14,9 @@ class CLS_CommunicationManager(CLS_GenericManager):
 
 #######################################################################
 # Führt einen Befehl aus
-    def mExecuteCommand(self, stCommand: ST_Command): # ST_Command : eCommandType and stData  
-        pass
+    def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
+        match stCommand.eCommandType:
+            case E_CommandType.INITIALIZE:
+                pass #self.mCreateDashboard()
+            case _:
+                self._clsLogger.mLog("Unbekannter Befehl: {}".format(stCommand.command_type))

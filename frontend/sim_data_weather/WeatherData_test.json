@@ -1,0 +1,245 @@
+{
+  "LocationData": {
+    "city": "Iserlohn",
+    "country": "Deutschland",
+    "region": "Nordrhein-Westfalen",
+    "latitude": 51.375,
+    "longitude": 7.7,
+    "timezone": "Europe/Berlin"
+  },
+  "CurrentWeather": {
+    "timestamp": "2026-12-25T12:00:00+01:00",
+    "temperature": 4.2,
+    "feels_like": 1.0,
+    "humidity": 82,
+    "description": "Bewölkt",
+    "weather_code": 3,
+    "is_day": true,
+    "pressure": 101800,
+    "visibility": 10000,
+    "precipitation_probability": 20
+  },
+  "HourlyForecast": [
+    {
+      "timestamp": "2026-12-25T13:00:00+01:00",
+      "temperature": 4.7,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T14:00:00+01:00",
+      "temperature": 4.6,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T15:00:00+01:00",
+      "temperature": 4.3,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T16:00:00+01:00",
+      "temperature": 3.9,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T17:00:00+01:00",
+      "temperature": 3.5,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T18:00:00+01:00",
+      "temperature": 3.0,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T19:00:00+01:00",
+      "temperature": 2.5,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T20:00:00+01:00",
+      "temperature": 2.1,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T21:00:00+01:00",
+      "temperature": 1.7,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T22:00:00+01:00",
+      "temperature": 1.4,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-25T23:00:00+01:00",
+      "temperature": 1.3,
+      "weather_code": 3,
+      "precipitation_probability": 20
+    },
+    {
+      "timestamp": "2026-12-26T00:00:00+01:00",
+      "temperature": 1.2,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T01:00:00+01:00",
+      "temperature": 1.3,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T02:00:00+01:00",
+      "temperature": 1.4,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T03:00:00+01:00",
+      "temperature": 1.7,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T04:00:00+01:00",
+      "temperature": 2.1,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T05:00:00+01:00",
+      "temperature": 2.5,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T06:00:00+01:00",
+      "temperature": 3.0,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T07:00:00+01:00",
+      "temperature": 3.5,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T08:00:00+01:00",
+      "temperature": 3.9,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T09:00:00+01:00",
+      "temperature": 4.3,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T10:00:00+01:00",
+      "temperature": 4.6,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T11:00:00+01:00",
+      "temperature": 4.7,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "timestamp": "2026-12-26T12:00:00+01:00",
+      "temperature": 4.8,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    }
+  ],
+  "DailyForecast": [
+    {
+      "date": "2026-12-26",
+      "temperature_min": -1,
+      "temperature_max": 5,
+      "weather_code": 3,
+      "precipitation_probability": 25
+    },
+    {
+      "date": "2026-12-27",
+      "temperature_min": 0,
+      "temperature_max": 6,
+      "weather_code": 3,
+      "precipitation_probability": 30
+    },
+    {
+      "date": "2026-12-28",
+      "temperature_min": -2,
+      "temperature_max": 7,
+      "weather_code": 3,
+      "precipitation_probability": 35
+    },
+    {
+      "date": "2026-12-29",
+      "temperature_min": -1,
+      "temperature_max": 4,
+      "weather_code": 3,
+      "precipitation_probability": 40
+    },
+    {
+      "date": "2026-12-30",
+      "temperature_min": 0,
+      "temperature_max": 5,
+      "weather_code": 3,
+      "precipitation_probability": 45
+    },
+    {
+      "date": "2026-12-31",
+      "temperature_min": -2,
+      "temperature_max": 6,
+      "weather_code": 3,
+      "precipitation_probability": 50
+    },
+    {
+      "date": "2027-01-01",
+      "temperature_min": -1,
+      "temperature_max": 7,
+      "weather_code": 3,
+      "precipitation_probability": 55
+    }
+  ],
+  "WeatherWarnings": [],
+  "AirQuality": {
+    "aqi": 35,
+    "standard": "US AQI",
+    "category": "Gut",
+    "recommendation": "Aktivitäten im Freien möglich."
+  },
+  "WindData": {
+    "speed": 3.5,
+    "direction": 270,
+    "gust_speed": 6.2
+  },
+  "MoonPhase": {
+    "phase": "Zunehmender Mond",
+    "illumination": 65,
+    "next_full_moon": null
+  },
+  "SunriseData": {
+    "sunrise": "2026-12-25T08:30:00+01:00",
+    "sunset": "2026-12-25T16:25:00+01:00"
+  },
+  "UVIndex": {
+    "value": 1,
+    "category": "Niedrig",
+    "recommendation": "Bei längeren Aufenthalten Sonnenschutz berücksichtigen."
+  }
+}

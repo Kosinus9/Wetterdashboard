@@ -4,7 +4,6 @@ from infrastructure.CLS_Logger              import CLS_Logger
 from nicegui                                import ui
 from nicegui                                import app
 from pathlib                                import Path
-from domain.DUT.STRUCT.ST_Command           import ST_Command
 from domain.DUT.ENUM.E_WeatherBackground    import E_WeatherBackground
 from domain.DUT.ENUM.E_CommandType          import E_CommandType
 from domain.DUT.STRUCT.ST_Command           import ST_Command
@@ -32,8 +31,11 @@ class CLS_GUIManager(CLS_GenericManager):
         self._centerContainer           = None
         self._rightContainer            = None
 
-        self.clsWeatherSummaryModule    = CLS_GenericWidgetModule(self._clsLogger)
-        self.clsTestModule              = CLS_GenericWidgetModule(self._clsLogger)
+    ############################### Instanziierung der Module ################################    
+        self.clsHeaderModule            = CLS_GenericWidgetModule(self._clsLogger)
+        self.clsLeftModule              = CLS_GenericWidgetModule(self._clsLogger)
+        self.clsCenterModule            = CLS_GenericWidgetModule(self._clsLogger)
+        self.clsRightModule             = CLS_GenericWidgetModule(self._clsLogger)
         
 #######################################################################
 # Führt einen Befehl aus
@@ -53,49 +55,96 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
-        self.mUpdateBackground(E_WeatherBackground.CLOUDY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
-        self.mWeatherSummary()
-        self.mWeatherSummary_()
+        self.mUpdateBackground(E_WeatherBackground.NIGHT)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
+
+############################ Module auruf ##############################################        
+        self.mHeader()
+        self.mLeftModule()
+        self.mCenter()
+        self.mRight()
 
 #######################################################################
 # Erstellt den Hauptcontainer für das Dashboard
     def mCreateMainContainer(self) -> None:
         if self._mainContainer is None:
-            self._mainContainer = ui.grid().classes('w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3')
+            self._mainContainer         = ui.column().classes('w-full')
+
+        with self._mainContainer:
+            self._headerContainer      = ui.row().classes('w-full')
+
+            with ui.grid().classes('w-full').style('grid-template-columns: 20fr 40fr 40fr;'):
+                self._leftContainer    = ui.column().classes('w-full')
+                self._centerContainer  = ui.column().classes('w-full')
+                self._rightContainer   = ui.column().classes('w-full')
 
 #######################################################################
 # Modul Wetterzusammenfassung
-    def mWeatherSummary(self) -> None:
-        with self._mainContainer:
-            self.clsWeatherSummaryModule.mConfigureLayout("Wetterzusammenfassung", "100%", "auto" ) 
+    def mHeader(self) -> None:
+        with self._headerContainer:
+            self.clsHeaderModule.mConfigureLayout("Header", "100%", "auto" ) 
 
-            self.clsWeatherSummaryModule.mAddField( field_name         = "temperature", 
-                                                    element_type       = ui.label,
-                                                    update_callback    = self.mUpdateText, 
-                                                    value              = "Temperatur: 20°C"
-                                                    )
+            self.clsHeaderModule.mAddField( field_name         = "city_search", 
+                                            element_type       = ui.label,
+                                            update_callback    = self.mUpdateText, 
+                                            value              = "NRW: 20°C"
+                                            )
             
-            self.clsWeatherSummaryModule.mAddField( field_name         = "wind_speed", 
-                                                    element_type       = ui.label,
-                                                    update_callback    = self.mUpdateText, 
-                                                    value              = "Windgeschwindigkeit: 10 km/h"
-                                                    )
+            self.clsHeaderModule.mAddField( field_name         = "Rosenheim", 
+                                            element_type       = ui.label,
+                                            update_callback    = self.mUpdateText, 
+                                            value              = "Bayern: 10 km/h"
+                                            )
             
            # self.clsWeatherSummaryModule.mUpdateData( field_updates  = { "temperature": "Temperatur: 22°C"})
 
 #######################################################################
 # Modul Wetterzusammenfassung
-    def mWeatherSummary_(self) -> None:
-        with self._mainContainer:
-            self.clsTestModule.mConfigureLayout("Test", "100%", "auto" ) 
+    def mLeftModule(self) -> None:
+        with self._leftContainer:
+            self.clsLeftModule.mConfigureLayout("Links", "100%", "auto" ) 
              
-            self.clsTestModule.mAddField( field_name         = "temp", 
+            self.clsLeftModule.mAddField( field_name         = "Heute", 
                                           element_type       = ui.label,
                                           update_callback    = self.mUpdateText, 
-                                          value              = "Temperatur: 20°C"
-                                                    )
+                                          value              = "Gut: 20°C"
+                                          )
 
-            self.clsTestModule.mUpdateData( field_updates    = { "temp": "Temperatur: 22°C"})
+            self.clsLeftModule.mAddField( field_name         = "Prognose", 
+                                          element_type       = ui.label,
+                                          update_callback    = self.mUpdateText, 
+                                          value              = "Stadt: 20°C"
+                                          )
+
+            self.clsLeftModule.mAddField( field_name         = "Karte", 
+                                          element_type       = ui.label,
+                                          update_callback    = self.mUpdateText, 
+                                          value              = "Welt: 20°C"
+                                          )
+            
+
+#######################################################################
+# Modul Wetterzusammenfassung
+    def mCenter(self) -> None:
+        with self._centerContainer:
+            self.clsCenterModule.mConfigureLayout("Center", "100%", "auto" ) 
+             
+            self.clsCenterModule.mAddField( field_name         = "Stündliche Vorhersage", 
+                                            element_type       = ui.label,
+                                            update_callback    = self.mUpdateText, 
+                                            value              = "Temperatur: 20°C"
+                                            )
+
+#######################################################################
+# Modul Wetterzusammenfassung
+    def mRight(self) -> None:
+        with self._rightContainer:
+            self.clsRightModule.mConfigureLayout("Right", "100%", "auto" ) 
+             
+            self.clsRightModule.mAddField( field_name         = "wind_speed", 
+                                          element_type       = ui.label,
+                                          update_callback    = self.mUpdateText, 
+                                          value              = "Windgeschwindigkeit: 12 Km/h"
+                                          )
 
 #######################################################################
 # Hintergrund aktualisieren
@@ -120,7 +169,7 @@ class CLS_GUIManager(CLS_GenericManager):
                                 'background-repeat:      no-repeat;'
                                 'background-attachment:  fixed;'
                                 'min-height:             100vh;'
-                                )
+                                 )
 
 
 

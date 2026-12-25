@@ -1,6 +1,7 @@
-from core.CLS_GenericManager    import CLS_GenericManager
-from domain.DUT.STRUCT          import ST_Command
-from infrastructure.CLS_Logger  import CLS_Logger
+from core.CLS_GenericManager                    import CLS_GenericManager
+from domain.DUT.ENUM.E_CommandType              import E_CommandType
+from domain.DUT.STRUCT                          import ST_Command
+from infrastructure.CLS_Logger                  import CLS_Logger
 
 """ 
 Validiert, verarbeitet und speichert Wetterdaten für die GUI
@@ -12,5 +13,9 @@ class CLS_DataManager(CLS_GenericManager):
 
 #######################################################################
 # Führt einen Befehl aus
-    def mExecuteCommand(self, stCommand): # ST_Command : eCommandType and stData
-        pass
+    def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
+        match stCommand.eCommandType:
+            case E_CommandType.INITIALIZE:
+                pass #self.mCreateDashboard()
+            case _:
+                self._clsLogger.mLog("Unbekannter Befehl: {}".format(stCommand.command_type))
