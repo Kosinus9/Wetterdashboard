@@ -43,8 +43,13 @@ class CLS_GUIManager(CLS_GenericManager):
         match stCommand.eCommandType:
             case E_CommandType.INITIALIZE:
                 self.mCreateDashboard()
+
             case _:
-                self._clsLogger.mLog("Unbekannter Befehl: {}".format(stCommand.command_type))
+                self._clsLogger.mLog(
+                                    source  = "CLS_GUIManager.mExecuteCommand",
+                                    level   = "ERROR",
+                                    message = f"Unbekannter Befehl: {self._jsonFilePath}"
+                                    )
 
 #######################################################################
 # Aktualisiert den Text eines vorhandenen Anzeigeelements

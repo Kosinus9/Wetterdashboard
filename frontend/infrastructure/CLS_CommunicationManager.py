@@ -18,5 +18,10 @@ class CLS_CommunicationManager(CLS_GenericManager):
         match stCommand.eCommandType:
             case E_CommandType.INITIALIZE:
                 pass #self.mCreateDashboard()
+            
             case _:
-                self._clsLogger.mLog("Unbekannter Befehl: {}".format(stCommand.command_type))
+                self._clsLogger.mLog(
+                                    source  = "CLS_CommunicationManager.mExecuteCommand",
+                                    level   = "ERROR",
+                                    message = f"Unbekannter Befehl: {self._jsonFilePath}"
+                                    )
