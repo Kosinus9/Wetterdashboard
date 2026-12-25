@@ -28,3 +28,14 @@ class CLS_ApplicationManager:
 # Coordinates events from Communication, Data, and GUI Managers
     def mOnEvent(self, eEventType):
         pass
+
+#######################################################################
+#
+    def mInitialize(self) -> None:
+        stcommandGuiManager            = ST_Command(eCommandType = E_CommandType.INITIALIZE, data = None)
+        stcommandDataManager           = ST_Command(eCommandType = E_CommandType.INITIALIZE, data = None)
+        stcommandCommunicationManager  = ST_Command(eCommandType = E_CommandType.INITIALIZE, data = None)
+
+        self.clsGUIManager.mExecuteCommand(stcommandGuiManager)
+        self.clsDataManager.mExecuteCommand(stcommandDataManager)
+        self.clsCommunicationManager.mExecuteCommand(stcommandCommunicationManager)
