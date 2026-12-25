@@ -24,8 +24,8 @@ class CLS_GUIManager(CLS_GenericManager):
 
     def __init__(self, on_event, clsLogger: CLS_Logger):
         super().__init__(on_event, clsLogger)
-        backgroundPath                  = Path(__file__).resolve().parents[2] / "background "
-        app.add_static_files('/backgrounds', str(backgroundPath))
+        backgroundPath                  = Path(__file__).resolve().parents[1] / "background"
+        app.add_static_files('/background', str(backgroundPath))
         self._mainContainer             = None
         self.clsWeatherSummaryModule    = CLS_GenericWidgetModule(self._clsLogger)
         self.clsTestModule              = CLS_GenericWidgetModule(self._clsLogger)
@@ -111,7 +111,7 @@ class CLS_GUIManager(CLS_GenericManager):
             case _:
                 return
             
-        ui.query('body').style( f'background-image: url("/backgrounds/{image}");'
+        ui.query('body').style( f'background-image: url("/background/{image}");'
                                 'background-size: cover;'
                                 'background-position: center;'
                                 'background-repeat: no-repeat;'
