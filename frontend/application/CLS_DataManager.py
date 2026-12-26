@@ -16,9 +16,9 @@ from domain.DUT.STRUCT.ST_WeatherData                                       impo
 Validiert, verarbeitet und speichert Wetterdaten für die GUI
 #######################################################################
 #
-def mTemplate(self) -> None:
-    pass
- """
+    def mTemplate(self) -> None:
+        pass
+"""
 class CLS_DataManager(CLS_GenericManager):
 
     def __init__(self, on_event, clsLogger: CLS_Logger):
@@ -28,8 +28,9 @@ class CLS_DataManager(CLS_GenericManager):
 
         self._rawData                   = None
         self._stWeatherData             = None
+        self._weatherCache              = {}
+        self._cacheTTL                  = 15 * 60  # Time To Life 15 min
         
-
 #######################################################################
 # Führt einen Befehl aus
     def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
@@ -41,8 +42,8 @@ class CLS_DataManager(CLS_GenericManager):
                 self.mProcessWeatherData()
 
             case _:
-                self._clsLogger.mLog(source      = "CLS_DataManager.mExecuteCommand", level = "ERROR",
-                                     message     = f"Unbekannter Befehl: {self._jsonFilePath}") 
+                self._clsLogger.mLog(source  = "CLS_DataManager.mExecuteCommand", level = "ERROR",
+                                     message = f"Unbekannter Befehl: {self._jsonFilePath}") 
 
 #######################################################################
 # Property um Zugriff auf die verarbeiteten Wetterdaten                               
@@ -119,24 +120,37 @@ class CLS_DataManager(CLS_GenericManager):
             validationResult["data"] = dataStructure(**filteredData)
 
         return validationResult
-
+    
 #######################################################################
 # Verarbeitet die empfangenen Wetterdaten
     def mProcessWeatherData(self) -> None:
-        locationData           = self._rawData["LocationData"]
-        stLocationData         = ST_LocationData(**locationData)
+              
+        locationDataResult           = self.mValidateAndBuildDataStructure("LocationData",ST_LocationData)
+        stLocationData               = locationDataResult["data"]
 
-        currentWeatherData     = self._rawData["CurrentWeather"]
-        stCurrentWeatherData   = ST_CurrentWeatherData(**currentWeatherData)
-
-        self._stWeatherData    = ST_WeatherData(stLocationData       = stLocationData,
-                                                stCurrentWeatherData = stCurrentWeatherData
-                                                )
-""" Debug
-        self._clsLogger.mLog(source   = "CLS_DataManager.mProcessWeatherData",level = "INFO",
-                             message = f"Location Data: {self._stLocationData}")
+        currentWeatherDataResult     = self.mValidateAndBuildDataStructure("CurrentWeather",ST_CurrentWeatherData)
+        stCurrentWeatherData         = currentWeatherDataResult["data"]
         
-        self._clsLogger.mLog(source   = "CLS_DataManager.mProcessWeatherData", level = "INFO",
-                             message = f"Current Weather Data: {self._stCurrentWeatherData}")
-""" 
+        self._stWeatherData          = ST_WeatherData(stLocationData       = stLocationData,
+                                                      stCurrentWeatherData = stCurrentWeatherData
+                                                      )
+        
+        """ Debug
+        self._clsLogger.mLog(source  = "CLS_DataManager.mProcessWeatherData",level = "INFO",
+                             message = f"Location Data: {self._stWeatherData}")
+        """
+    
+#######################################################################
+# 
+    def mNormalizeCityName(self, cityName: str) -> str:
+        return " ".join(cityName.split()).casefold()
 
+    def mCheckCache(self, cityName: str)->None:
+        cacheKey   = self.mNormalizeCityName(cityName)
+        cacheEntry = self._weatherCache.get(cacheKey)
+        return cacheEntry
+
+    def mStoreWeatherData(self,cityName: str, stStoreWeatherData: ST_WeatherData)->None:
+        cacheKey                     = self.mNormalizeCityName(cityName)
+        self._weatherCache[cacheKey] = stStoreWeatherData
+        

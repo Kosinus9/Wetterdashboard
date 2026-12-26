@@ -56,7 +56,7 @@ class CLS_GUIManager(CLS_GenericManager):
         match stCommand.eCommandType:
             case E_CommandType.INITIALIZE:
                 self.mCreateDashboard()
-                
+
             case _:
                 self._clsLogger.mLog(source  = "CLS_GUIManager.mExecuteCommand",level = "ERROR",
                                      message = f"Unbekannter Befehl: {stCommand.eCommandType}")
@@ -70,7 +70,7 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
-        self.mUpdateBackground(E_WeatherBackground.NIGHT)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
+        self.mUpdateBackground(E_WeatherBackground.SUNNY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
 
 ############################ Module auruf ##############################################        
         self.mHeader()
