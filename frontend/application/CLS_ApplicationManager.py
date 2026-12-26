@@ -1,10 +1,14 @@
-from pathlib                                  import Path
-from application.CLS_DataManager              import CLS_DataManager
-from infrastructure.CLS_CommunicationManager  import CLS_CommunicationManager
-from infrastructure.CLS_GUIManager            import CLS_GUIManager
-from infrastructure.CLS_Logger                import CLS_Logger
-from domain.DUT.ENUM.E_CommandType            import E_CommandType
-from domain.DUT.STRUCT.ST_Command             import ST_Command
+from pathlib                                                import Path
+from application.CLS_DataManager                            import CLS_DataManager
+from infrastructure.CLS_CommunicationManager                import CLS_CommunicationManager
+from infrastructure.CLS_GUIManager                          import CLS_GUIManager
+from infrastructure.CLS_Logger                              import CLS_Logger
+from domain.DUT.STRUCT.ST_Command                           import ST_Command
+from domain.DUT.STRUCT.ST_Event                             import ST_Event
+from domain.DUT.ENUM.E_EventType                            import E_EventType
+from domain.DUT.ENUM.E_Source                               import E_Source
+from domain.DUT.ENUM.E_CommandType                          import E_CommandType
+
 
 """
 Koordiniert Initialisierung, Ereignisse, Befehle und periodische Aktualisierungen
@@ -26,8 +30,12 @@ class CLS_ApplicationManager:
 
 #######################################################################
 # Coordinates events from Communication, Data, and GUI Managers
-    def mOnEvent(self, eEventType):
-        pass
+    def mOnEvent(self, stEvent: ST_Event) -> None:
+        match stEvent.eEventType:
+            case E_EventType.CURRENT_WEATHER_RECEIVED:
+                if stEvent.eSource == E_Source.DATA_MANAGER:
+                    stCommand = ST_Command(eCommandType = E_CommandType.PROCESS_WEATHER_DATA, data = None )
+                    self.clsDataManager.mExecuteCommand(stCommand)
 
 #######################################################################
 #

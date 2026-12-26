@@ -1,8 +1,7 @@
 from core.CLS_GenericManager                import CLS_GenericManager
 from .widgets.CLS_GenericWidgetModule       import CLS_GenericWidgetModule
 from infrastructure.CLS_Logger              import CLS_Logger
-from nicegui                                import ui
-from nicegui                                import app
+from nicegui                                import app, ui
 from pathlib                                import Path
 from domain.DUT.ENUM.E_WeatherBackground    import E_WeatherBackground
 from domain.DUT.ENUM.E_CommandType          import E_CommandType
