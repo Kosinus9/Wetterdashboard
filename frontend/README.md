@@ -36,6 +36,14 @@ Alternativ kann Python ohne Aktivierung direkt über `.\.venv\Scripts\python.exe
 
 ### Abhängigkeiten und Anwendungsstart
 
-Die Installation von NiceGUI und der Startbefehl werden nach der Einrichtung ergänzt. Sobald eine `requirements.txt` vorliegt, können die Abhängigkeiten mit `python -m pip install -r requirements.txt` installiert werden.
+Nach der Aktivierung der virtuellen Umgebung werden alle benötigten Python-Abhängigkeiten im Verzeichnis `frontend/` installiert:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Das Frontend benötigt **NiceGUI 4.2.0**. Diese Version ist in der `requirements.txt` festgelegt (`nicegui==4.2.0`) und wird mit dem obigen Befehl automatisch zusammen mit den weiteren Abhängigkeiten installiert. Eine separate Installation von NiceGUI ist nicht erforderlich. Für den Download der Pakete wird eine Internetverbindung benötigt, sofern sie nicht bereits lokal verfügbar sind.
+
+Der Startbefehl der Anwendung wird noch ergänzt.
 
 Das Verzeichnis `.venv/` soll über `.gitignore` ausgeschlossen werden. Die Abhängigkeitsdatei wird dagegen versioniert.
