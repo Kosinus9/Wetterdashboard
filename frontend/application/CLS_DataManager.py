@@ -1,5 +1,6 @@
 import json
 from pathlib                                                                import Path
+from dataclasses                                                            import fields, MISSING
 from infrastructure.CLS_Logger                                              import CLS_Logger
 from core.CLS_GenericManager                                                import CLS_GenericManager
 from domain.DUT.ENUM.E_EventType                                            import E_EventType
@@ -9,6 +10,7 @@ from domain.DUT.STRUCT.ST_Command                                           impo
 from domain.DUT.STRUCT.ST_Event                                             import ST_Event
 from domain.DUT.STRUCT.Struct_WeatherData.ST_CurrentWeatherData             import ST_CurrentWeatherData
 from domain.DUT.STRUCT.Struct_WeatherData.ST_LocationData                   import ST_LocationData
+from domain.DUT.STRUCT.ST_WeatherData                                       import ST_WeatherData
 
 """ 
 Validiert, verarbeitet und speichert Wetterdaten für die GUI
@@ -23,10 +25,10 @@ class CLS_DataManager(CLS_GenericManager):
         super().__init__(on_event, clsLogger)
         self._jsonFilePath              =( Path(__file__).resolve().parents[1] / "tests" / "dataBackendSimulation"
                                             / "weatherData_test.json")
-        
+
         self._rawData                   = None
-        self._stLocationData            = None
-        self._stCurrentWeatherData      = None
+        self._stWeatherData             = None
+        
 
 #######################################################################
 # Führt einen Befehl aus
@@ -40,7 +42,15 @@ class CLS_DataManager(CLS_GenericManager):
 
             case _:
                 self._clsLogger.mLog(source      = "CLS_DataManager.mExecuteCommand", level = "ERROR",
-                                     message     = f"Unbekannter Befehl: {self._jsonFilePath}")                
+                                     message     = f"Unbekannter Befehl: {self._jsonFilePath}") 
+
+#######################################################################
+# Property um Zugriff auf die verarbeiteten Wetterdaten                               
+    @property
+    def P_WriteWeatherData(self) -> ST_WeatherData:
+        return self._stWeatherData
+#######################################################################
+
 
 #######################################################################
 # Liest die Wetterdaten aus der JSON-Datei und speichert sie in _rawData (dictionary)
@@ -69,18 +79,64 @@ class CLS_DataManager(CLS_GenericManager):
                                  message = f"Fehler beim Lesen der Datei: {error}")
 
 #######################################################################
+#
+    def mValidateAndBuildDataStructure(self, dataKey: str, dataStructure: type) -> dict:
+
+        validationResult = {"isValid": False, "missingFields": [], "unexpectedFields": [], 
+                            "error": None, "data": None}
+
+        # 1 Schlusselwort prüfen
+        if dataKey not in self._rawData:
+            validationResult["error"] = "Key not found in raw data"
+            return validationResult
+
+        #2 Daten abrufen
+        data = self._rawData[dataKey]
+
+        #3 Datentyp prüfen
+        if not isinstance(data, dict):
+            validationResult["error"] = "Invalid data format"
+            return validationResult
+
+        #4 Erwartete und erfordeliche Felder ermitteln
+        structureFields = fields(dataStructure)
+        expectedFields  = {field.name for field in structureFields}
+        requiredFields  = {field.name for field in structureFields 
+                            if field.default is MISSING and field.default_factory is MISSING}
+        receivedFields  = set(data.keys())
+
+        #5 Fehlende und zusätzlihe Fehler ermitteln
+        validationResult["missingFields"]    = sorted(requiredFields - receivedFields)
+        validationResult["unexpectedFields"] = sorted(receivedFields - expectedFields)
+
+        #6 Validierungsergebnis setzen
+        validationResult["isValid"] = not validationResult["missingFields"]
+
+        #7 datastuctur erstellen
+        if validationResult["isValid"]:
+            filteredData = {key: value for key, value in data.items()
+                            if key in expectedFields}
+            validationResult["data"] = dataStructure(**filteredData)
+
+        return validationResult
+
+#######################################################################
 # Verarbeitet die empfangenen Wetterdaten
     def mProcessWeatherData(self) -> None:
-        locationData                      = self._rawData["LocationData"]
-        self._stLocationData              = ST_LocationData(**locationData)
+        locationData           = self._rawData["LocationData"]
+        stLocationData         = ST_LocationData(**locationData)
 
-        currentWeatherData                = self._rawData["CurrentWeather"]
-        self._stCurrentWeatherData        = ST_CurrentWeatherData(**currentWeatherData)
+        currentWeatherData     = self._rawData["CurrentWeather"]
+        stCurrentWeatherData   = ST_CurrentWeatherData(**currentWeatherData)
 
+        self._stWeatherData    = ST_WeatherData(stLocationData       = stLocationData,
+                                                stCurrentWeatherData = stCurrentWeatherData
+                                                )
 """ Debug
         self._clsLogger.mLog(source   = "CLS_DataManager.mProcessWeatherData",level = "INFO",
                              message = f"Location Data: {self._stLocationData}")
         
         self._clsLogger.mLog(source   = "CLS_DataManager.mProcessWeatherData", level = "INFO",
                              message = f"Current Weather Data: {self._stCurrentWeatherData}")
-"""
+""" 
+

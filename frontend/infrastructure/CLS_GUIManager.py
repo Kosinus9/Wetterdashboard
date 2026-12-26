@@ -1,4 +1,5 @@
 from core.CLS_GenericManager                import CLS_GenericManager
+from domain.DUT.STRUCT.ST_WeatherData import ST_WeatherData
 from .widgets.CLS_GenericWidgetModule       import CLS_GenericWidgetModule
 from infrastructure.CLS_Logger              import CLS_Logger
 from nicegui                                import app, ui
@@ -30,11 +31,24 @@ class CLS_GUIManager(CLS_GenericManager):
         self._centerContainer           = None
         self._rightContainer            = None
 
-    ############################### Instanziierung der Module ################################    
+############################### Instanziierung der Module ################################    
         self.clsHeaderModule            = CLS_GenericWidgetModule(self._clsLogger)
         self.clsLeftModule              = CLS_GenericWidgetModule(self._clsLogger)
         self.clsCenterModule            = CLS_GenericWidgetModule(self._clsLogger)
         self.clsRightModule             = CLS_GenericWidgetModule(self._clsLogger)
+
+
+#######################################################################
+# Property um Zugriff auf die gelesenen Wetterdaten zu ermöglichen
+    @property
+    def P_ReadWeatherData(self) -> ST_WeatherData:
+        return self._stWeatherData
+
+    @P_ReadWeatherData.setter
+    def P_ReadWeatherData(self, stData: ST_WeatherData) -> None:
+        self._stWeatherData = stData
+#######################################################################
+
 
 #######################################################################
 # Führt einen Befehl aus
@@ -42,13 +56,10 @@ class CLS_GUIManager(CLS_GenericManager):
         match stCommand.eCommandType:
             case E_CommandType.INITIALIZE:
                 self.mCreateDashboard()
-
+                
             case _:
-                self._clsLogger.mLog(
-                                    source  = "CLS_GUIManager.mExecuteCommand",
-                                    level   = "ERROR",
-                                    message = f"Unbekannter Befehl: {stCommand.eCommandType}"
-                                    )
+                self._clsLogger.mLog(source  = "CLS_GUIManager.mExecuteCommand",level = "ERROR",
+                                     message = f"Unbekannter Befehl: {stCommand.eCommandType}")
 
 #######################################################################
 # Aktualisiert den Text eines vorhandenen Anzeigeelements
@@ -87,17 +98,11 @@ class CLS_GUIManager(CLS_GenericManager):
         with self._headerContainer:
             self.clsHeaderModule.mConfigureLayout("Header", "100%", "auto" ) 
 
-            self.clsHeaderModule.mAddField( field_name         = "city_search", 
-                                            element_type       = ui.label,
-                                            update_callback    = self.mUpdateText, 
-                                            value              = "NRW: 20°C"
-                                            )
+            self.clsHeaderModule.mAddField(field_name      = "city_search", element_type = ui.label,
+                                           update_callback = self.mUpdateText, value     = "NRW: 20°C")
             
-            self.clsHeaderModule.mAddField( field_name         = "Rosenheim", 
-                                            element_type       = ui.label,
-                                            update_callback    = self.mUpdateText, 
-                                            value              = "Bayern: 10 km/h"
-                                            )
+            self.clsHeaderModule.mAddField(field_name      = "Rosenheim",element_type = ui.label,
+                                           update_callback = self.mUpdateText,value   = "Bayern: 10 km/h")
             
            # self.clsWeatherSummaryModule.mUpdateData( field_updates  = { "temperature": "Temperatur: 22°C"})
 
@@ -107,23 +112,14 @@ class CLS_GUIManager(CLS_GenericManager):
         with self._leftContainer:
             self.clsLeftModule.mConfigureLayout("Links", "100%", "auto" ) 
              
-            self.clsLeftModule.mAddField( field_name         = "Heute", 
-                                          element_type       = ui.label,
-                                          update_callback    = self.mUpdateText, 
-                                          value              = "Gut: 20°C"
-                                          )
+            self.clsLeftModule.mAddField(field_name      = "Heute", element_type  = ui.label,
+                                         update_callback = self.mUpdateText,value = "Gut: 20°C")
 
-            self.clsLeftModule.mAddField( field_name         = "Prognose", 
-                                          element_type       = ui.label,
-                                          update_callback    = self.mUpdateText, 
-                                          value              = "Stadt: 20°C"
-                                          )
+            self.clsLeftModule.mAddField(field_name       = "Prognose", element_type = ui.label,
+                                          update_callback = self.mUpdateText,value  = "Stadt: 20°C")
 
-            self.clsLeftModule.mAddField( field_name         = "Karte", 
-                                          element_type       = ui.label,
-                                          update_callback    = self.mUpdateText, 
-                                          value              = "Welt: 20°C"
-                                          )
+            self.clsLeftModule.mAddField(field_name         = "Karte",element_type    = ui.label,
+                                          update_callback    = self.mUpdateText,value = "Welt: 20°C")
             
 #######################################################################
 # Modul Wetterzusammenfassung
@@ -131,11 +127,8 @@ class CLS_GUIManager(CLS_GenericManager):
         with self._centerContainer:
             self.clsCenterModule.mConfigureLayout("Center", "100%", "auto" ) 
              
-            self.clsCenterModule.mAddField( field_name         = "Stündliche Vorhersage", 
-                                            element_type       = ui.label,
-                                            update_callback    = self.mUpdateText, 
-                                            value              = "Temperatur: 20°C"
-                                            )
+            self.clsCenterModule.mAddField(field_name      = "Stündliche Vorhersage",element_type = ui.label,
+                                           update_callback = self.mUpdateText,value = "Temperatur: 20°C")
 
 #######################################################################
 # Modul Wetterzusammenfassung
@@ -143,11 +136,8 @@ class CLS_GUIManager(CLS_GenericManager):
         with self._rightContainer:
             self.clsRightModule.mConfigureLayout("Right", "100%", "auto" ) 
              
-            self.clsRightModule.mAddField( field_name         = "wind_speed", 
-                                          element_type       = ui.label,
-                                          update_callback    = self.mUpdateText, 
-                                          value              = "Windgeschwindigkeit: 12 Km/h"
-                                          )
+            self.clsRightModule.mAddField(field_name      = "wind_speed",element_type = ui.label,
+                                          update_callback = self.mUpdateText, value = "Windgeschwindigkeit: 12 Km/h")
 
 #######################################################################
 # Hintergrund aktualisieren
@@ -166,11 +156,8 @@ class CLS_GUIManager(CLS_GenericManager):
             case _:
                 return
             
-        ui.query('body').style( f'background-image:      url("/background/{image}");'
-                                'background-size:        cover;'
-                                'background-position:    center;'
-                                'background-repeat:      no-repeat;'
-                                'background-attachment:  fixed;'
-                                'min-height:             100vh;'
-                                 )
+        ui.query('body').style( f'background-image:     url("/background/{image}");'
+                                'background-size:       cover;''background-position: center;'
+                                'background-repeat:     no-repeat;'
+                                'background-attachment: fixed;''min-height: 100vh;')
 
