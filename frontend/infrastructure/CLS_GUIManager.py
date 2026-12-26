@@ -6,10 +6,11 @@ from pathlib                                            import Path
 from domain.DUT.STRUCT.ST_Command                       import ST_Command
 from domain.DUT.STRUCT.ST_WeatherData                   import ST_WeatherData
 from domain.DUT.STRUCT.ST_Event                         import ST_Event
-from domain.DUT.ENUM.E_CommandType                      import E_CommandType
 from domain.DUT.ENUM.E_Source                           import E_Source
 from domain.DUT.ENUM.E_WeatherBackground                import E_WeatherBackground
 from domain.DUT.ENUM.E_EventType                        import E_EventType
+from domain.DUT.ENUM.E_GUICommandType                   import E_GUICommandType
+
 
 """ 
 Verwaltet Layout und Benutzerinteraktionen 
@@ -56,9 +57,21 @@ class CLS_GUIManager(CLS_GenericManager):
 # Führt einen Befehl aus
     def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
         match stCommand.eCommandType:
-            case E_CommandType.INITIALIZE:
+            case E_GUICommandType.INITIALIZE:
                 self.mCreateDashboard()
 
+            case E_GUICommandType.UPDATE_GUI:
+                pass
+
+            case E_GUICommandType.SHOW_LOADING:
+                pass
+
+            case E_GUICommandType.HIDE_LOADING:
+                pass
+
+            case E_GUICommandType.DISPLAY_ERROR:
+                pass
+            
             case _:
                 self._clsLogger.mLog(source  = "CLS_GUIManager.mExecuteCommand",level = "ERROR",
                                      message = f"Unbekannter Befehl: {stCommand.eCommandType}")

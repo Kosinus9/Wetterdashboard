@@ -4,14 +4,15 @@ from pathlib                                                                impo
 from dataclasses                                                            import fields, MISSING
 from infrastructure.CLS_Logger                                              import CLS_Logger
 from core.CLS_GenericManager                                                import CLS_GenericManager
-from domain.DUT.ENUM.E_EventType                                            import E_EventType
 from domain.DUT.ENUM.E_Source                                               import E_Source
-from domain.DUT.ENUM.E_CommandType                                          import E_CommandType
 from domain.DUT.STRUCT.ST_Command                                           import ST_Command 
 from domain.DUT.STRUCT.ST_Event                                             import ST_Event
 from domain.DUT.STRUCT.Struct_WeatherData.ST_CurrentWeatherData             import ST_CurrentWeatherData
 from domain.DUT.STRUCT.Struct_WeatherData.ST_LocationData                   import ST_LocationData
 from domain.DUT.STRUCT.ST_WeatherData                                       import ST_WeatherData
+from domain.DUT.ENUM.E_DataCommandType                                      import E_DataCommandType
+
+
 
 """ 
 Validiert, verarbeitet und speichert Wetterdaten für die GUI
@@ -36,13 +37,16 @@ class CLS_DataManager(CLS_GenericManager):
 # Führt einen Befehl aus
     def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
         match stCommand.eCommandType:
-            case E_CommandType.INITIALIZE:           #
+            case E_DataCommandType.INITIALIZE:           #
                 self.mReceiveData()
 
-            case E_CommandType.PROCESS_WEATHER_DATA: #
+            case E_DataCommandType.LOAD_RAW_DATA:
+                self.mReceiveData( )
+
+            case E_DataCommandType.PROCESS_WEATHER_DATA: #
                 self.mProcessWeatherData()
 
-            case E_CommandType.CHECK_CACHE:          #
+            case E_DataCommandType.CHECK_CACHE:          #
                 self.mCheckCache(stCommand.data)
 
             case _:
