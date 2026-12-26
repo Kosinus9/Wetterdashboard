@@ -36,7 +36,12 @@ class CLS_ApplicationManager:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
                     stCommand = ST_Command(eCommandType = E_CommandType.PROCESS_WEATHER_DATA, data = None )
                     self.clsDataManager.mExecuteCommand(stCommand)
-
+        """
+            case E_EventType.CURRENT_WEATHER_RECEIVED:
+                            if stEvent.eSource == E_Source.DATA_MANAGER:
+                                stCommand = ST_Command(eCommandType = E_CommandType.PROCESS_WEATHER_DATA, data = None )
+                                self.clsDataManager.mExecuteCommand(stCommand)
+        """
 #######################################################################
 #
     def mInitialize(self) -> None:

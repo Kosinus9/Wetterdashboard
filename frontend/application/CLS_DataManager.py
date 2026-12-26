@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib                                                                import Path
 from dataclasses                                                            import fields, MISSING
 from infrastructure.CLS_Logger                                              import CLS_Logger
@@ -41,6 +42,9 @@ class CLS_DataManager(CLS_GenericManager):
             case E_CommandType.PROCESS_WEATHER_DATA:
                 self.mProcessWeatherData()
 
+            case E_CommandType.GET_CURRENT_WEATHER:
+                self.mCheckCache(stCommand.data)
+                
             case _:
                 self._clsLogger.mLog(source  = "CLS_DataManager.mExecuteCommand", level = "ERROR",
                                      message = f"Unbekannter Befehl: {self._jsonFilePath}") 
@@ -145,12 +149,28 @@ class CLS_DataManager(CLS_GenericManager):
     def mNormalizeCityName(self, cityName: str) -> str:
         return " ".join(cityName.split()).casefold()
 
-    def mCheckCache(self, cityName: str)->None:
+    def mCheckCache(self, cityName: str) -> None:
         cacheKey   = self.mNormalizeCityName(cityName)
         cacheEntry = self._weatherCache.get(cacheKey)
-        return cacheEntry
 
-    def mStoreWeatherData(self,cityName: str, stStoreWeatherData: ST_WeatherData)->None:
+        if cacheEntry is not None: # Cache Eintrag vorhanden 
+            dataAge = time.monotonic() - cacheEntry["timeStamp"]
+
+            if dataAge <= self._cacheTTL:
+                self._stWeatherData = cacheEntry["weatherData"]
+                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_HIT, 
+                                   data = cityName)
+            else:
+                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_OLD, 
+                                   data = cityName)
+                del self._weatherCache[cacheKey] # Abgelaufenen Cache-Eintrag entfernen
+
+        else:
+            stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_MISS, 
+                               data = cityName)
+        self.mReportEvent(stEvent) 
+  
+
+    def mStoreWeatherData(self,cityName: str, stStoreWeatherData: ST_WeatherData) -> None:
         cacheKey                     = self.mNormalizeCityName(cityName)
-        self._weatherCache[cacheKey] = stStoreWeatherData
-        
+        self._weatherCache[cacheKey] = {"weatherData": stStoreWeatherData, "timeStamp": time.monotonic()}

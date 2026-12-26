@@ -16,3 +16,4 @@ class E_CommandType(Enum):
     SHOW_LOADING           = 9   # Ladeanzeige einblenden
     HIDE_LOADING           = 10  # Ladeanzeige ausblenden
     DISPLAY_ERROR          = 11  # Fehlermeldung anzeigen
+    
