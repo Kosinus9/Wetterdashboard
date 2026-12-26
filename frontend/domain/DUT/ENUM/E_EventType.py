@@ -17,3 +17,4 @@ class E_EventType(Enum):
     CITY_SELECTED               = 10  # Stadt ausgewählt
     GUI_UPDATED                 = 11  # Benutzeroberfläche aktualisiert
     ERROR_OCCURRED              = 12  # Fehler aufgetreten
+    CITY_SEARCH                 = 13  #  
