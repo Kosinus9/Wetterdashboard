@@ -42,7 +42,7 @@ class CLS_DataManager(CLS_GenericManager):
             case E_CommandType.PROCESS_WEATHER_DATA:
                 self.mProcessWeatherData()
 
-            case E_CommandType.GET_CURRENT_WEATHER:
+            case E_CommandType.CHECK_CACHE:
                 self.mCheckCache(stCommand.data)
                 
             case _:
@@ -138,17 +138,30 @@ class CLS_DataManager(CLS_GenericManager):
         self._stWeatherData          = ST_WeatherData(stLocationData       = stLocationData,
                                                       stCurrentWeatherData = stCurrentWeatherData
                                                       )
-        
+
+        ################### Verarbeitete Wetterdaten im Cache speichern ###########################
+        if stLocationData is not None:
+            self.mStoreWeatherData(cityName = stLocationData.city_name, 
+                                   stStoreWeatherData = self._stWeatherData)
+        ###########################################################################################
+
         """ Debug
         self._clsLogger.mLog(source  = "CLS_DataManager.mProcessWeatherData",level = "INFO",
                              message = f"Location Data: {self._stWeatherData}")
         """
-    
 #######################################################################
-# 
+# Speichert die Wetterdaten der Stadt mit Zeitstempel im Cache
+    def mStoreWeatherData(self,cityName: str, stStoreWeatherData: ST_WeatherData) -> None:
+        cacheKey                     = self.mNormalizeCityName(cityName)
+        self._weatherCache[cacheKey] = {"weatherData": stStoreWeatherData, "timeStamp": time.monotonic()} 
+
+#######################################################################
+# Vereinheitlicht Leerzeichen und Groß- und Kleinschreibung für den Cache-Schlüssel
     def mNormalizeCityName(self, cityName: str) -> str:
         return " ".join(cityName.split()).casefold()
-
+    
+#######################################################################
+# Übernimmt gültige Wetterdaten, entfernt abgelaufene Einträge und meldet das Ergebnis
     def mCheckCache(self, cityName: str) -> None:
         cacheKey   = self.mNormalizeCityName(cityName)
         cacheEntry = self._weatherCache.get(cacheKey)
@@ -164,13 +177,8 @@ class CLS_DataManager(CLS_GenericManager):
                 stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_OLD, 
                                    data = cityName)
                 del self._weatherCache[cacheKey] # Abgelaufenen Cache-Eintrag entfernen
-
         else:
             stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_MISS, 
                                data = cityName)
         self.mReportEvent(stEvent) 
   
-
-    def mStoreWeatherData(self,cityName: str, stStoreWeatherData: ST_WeatherData) -> None:
-        cacheKey                     = self.mNormalizeCityName(cityName)
-        self._weatherCache[cacheKey] = {"weatherData": stStoreWeatherData, "timeStamp": time.monotonic()}
