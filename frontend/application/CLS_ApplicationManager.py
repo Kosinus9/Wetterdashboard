@@ -37,11 +37,20 @@ class CLS_ApplicationManager:
                     stCommand = ST_Command(eCommandType = E_CommandType.PROCESS_WEATHER_DATA, data = None )
                     self.clsDataManager.mExecuteCommand(stCommand)
         
-            case E_EventType.CITY_FOUND:
-                            if stEvent.eSource == E_Source.DATA_MANAGER:
-                                stCommand = ST_Command(eCommandType = E_CommandType.PROCESS_WEATHER_DATA, data = None )
-                                self.clsDataManager.mExecuteCommand(stCommand)
-        
+            case E_EventType.CITY_SEARCH:
+                if stEvent.eSource == E_Source.GUI_MANAGER:
+                     stCommand = ST_Command(eCommandType = E_CommandType.CHECK_CACHE, data =stEvent.data)
+                     self.clsDataManager.mExecuteCommand(stCommand)
+
+            case E_EventType.CACHE_HIT :
+                if stEvent.eSource == E_Source.DATA_MANAGER:
+                    self.mTransferWeatherData()
+
+            case E_EventType.CACHE_MISS| E_EventType.CACHE_OLD :
+                if stEvent.eSource == E_Source.DATA_MANAGER:
+                    stCommand = ST_Command(eCommandType = E_CommandType.SEARCH_CITY, data = stEvent.data )
+                    pass # communication manager
+
 #######################################################################
 #
     def mInitialize(self) -> None:
@@ -52,3 +61,9 @@ class CLS_ApplicationManager:
         self.clsGUIManager.mExecuteCommand(stcommandGuiManager)
         self.clsDataManager.mExecuteCommand(stcommandDataManager)
         self.clsCommunicationManager.mExecuteCommand(stcommandCommunicationManager)
+
+#######################################################################
+# Überträgt die Wetterdaten vom Data Manager zum GUI Manager
+    def mTransferWeatherData(self) -> None:
+        self.clsGUIManager.P_ReadWeatherData = self.clsDataManager.P_WriteWeatherData
+        

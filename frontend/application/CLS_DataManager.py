@@ -36,15 +36,15 @@ class CLS_DataManager(CLS_GenericManager):
 # Führt einen Befehl aus
     def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
         match stCommand.eCommandType:
-            case E_CommandType.INITIALIZE:
+            case E_CommandType.INITIALIZE:           #
                 self.mReceiveData()
 
-            case E_CommandType.PROCESS_WEATHER_DATA:
+            case E_CommandType.PROCESS_WEATHER_DATA: #
                 self.mProcessWeatherData()
 
-            case E_CommandType.CHECK_CACHE:
+            case E_CommandType.CHECK_CACHE:          #
                 self.mCheckCache(stCommand.data)
-                
+
             case _:
                 self._clsLogger.mLog(source  = "CLS_DataManager.mExecuteCommand", level = "ERROR",
                                      message = f"Unbekannter Befehl: {self._jsonFilePath}") 
