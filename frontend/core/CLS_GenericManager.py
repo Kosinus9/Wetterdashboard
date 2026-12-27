@@ -1,9 +1,8 @@
-from abc                            import ABC, abstractmethod # ABC = Abstract Base Class 
-from domain.DUT.ENUM.E_EventType    import E_EventType
-from domain.DUT.STRUCT.ST_Command   import ST_Command
-from domain.DUT.STRUCT.ST_Error     import ST_Error
-from domain.DUT.STRUCT.ST_Event     import ST_Event
-from infrastructure.CLS_Logger      import CLS_Logger
+from abc                                                    import ABC, abstractmethod # ABC = Abstract Base Class 
+from domain.DUT.STRUCT.ST_Command                           import ST_Command
+from domain.DUT.STRUCT.ST_Error                             import ST_Error
+from domain.DUT.STRUCT.ST_Event                             import ST_Event
+from infrastructure.CLS_Logger                              import CLS_Logger
 
 """ 
 Gemeinsame Basis für Kommunikation, Datenverwaltung und GUI 
@@ -23,12 +22,7 @@ class CLS_GenericManager(ABC):
 # Meldet den Fehler als Ereignis mit seiner ursprünglichen Quelle
 
     def mReportError(self, stError: ST_Error) -> None:
-        stEvent = ST_Event(
-                            eSource     = stError.eSource,
-                            eEventType  = E_EventType.ERROR_OCCURRED,
-                            data        = stError
-                            )
-        
+        stEvent = ST_Event(eSource = stError.eSource, eEventType = None, data = stError)
         self.mReportEvent(stEvent)
 
 #######################################################################

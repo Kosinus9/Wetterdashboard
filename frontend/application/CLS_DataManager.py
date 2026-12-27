@@ -11,7 +11,7 @@ from domain.DUT.STRUCT.Struct_WeatherData.ST_CurrentWeatherData             impo
 from domain.DUT.STRUCT.Struct_WeatherData.ST_LocationData                   import ST_LocationData
 from domain.DUT.STRUCT.ST_WeatherData                                       import ST_WeatherData
 from domain.DUT.ENUM.E_DataCommandType                                      import E_DataCommandType
-
+from domain.DUT.ENUM.E_DataEventType                                        import E_DataEventType
 
 
 """ 
@@ -43,7 +43,7 @@ class CLS_DataManager(CLS_GenericManager):
             case E_DataCommandType.LOAD_RAW_DATA:
                 self.mReceiveData( )
 
-            case E_DataCommandType.PROCESS_WEATHER_DATA: #
+            case E_DataCommandType.PROCESS_DATA: #
                 self.mProcessWeatherData()
 
             case E_DataCommandType.CHECK_CACHE:          #
@@ -76,7 +76,7 @@ class CLS_DataManager(CLS_GenericManager):
                 self._clsLogger.mLog(source  = "CLS_DataManager.mReceiveData", level = "INFO",
                                      message = f"JSON-Datei erfolgreich gelesen: {self._jsonFilePath}")
                 
-                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CURRENT_WEATHER_RECEIVED,
+                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.RAW_DATA_LOADED,
                                    data    = None)
                 self.mReportEvent(stEvent)
 

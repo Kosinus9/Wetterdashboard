@@ -8,7 +8,6 @@ from domain.DUT.STRUCT.ST_WeatherData                   import ST_WeatherData
 from domain.DUT.STRUCT.ST_Event                         import ST_Event
 from domain.DUT.ENUM.E_Source                           import E_Source
 from domain.DUT.ENUM.E_WeatherBackground                import E_WeatherBackground
-from domain.DUT.ENUM.E_EventType                        import E_EventType
 from domain.DUT.ENUM.E_GUICommandType                   import E_GUICommandType
 
 

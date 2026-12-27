@@ -68,7 +68,7 @@ class CLS_ApplicationManager:
                     # TODO: Reaktion auf den gemeldeten Fehler festlegen.
                     pass
 
-            # Ereignisse des Data Managers
+############################### Ereignisse des Data Managers##############################################
             case E_DataEventType.INITIALIZED:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
                     # TODO: Folgeschritt nach der Initialisierung festlegen.
@@ -108,7 +108,7 @@ class CLS_ApplicationManager:
                     # TODO: Reaktion auf den gemeldeten Fehler festlegen.
                     pass
 
-            # Ereignisse des GUI Managers
+############################## Ereignisse des GUI Managers#############################
             case E_GUIEventType.INITIALIZED:
                 if stEvent.eSource == E_Source.GUI_MANAGER:
                     # TODO: Folgeschritt nach der Initialisierung festlegen.
@@ -133,9 +133,9 @@ class CLS_ApplicationManager:
 #######################################################################
 #
     def mInitialize(self) -> None:
-        stcommandGuiManager            = ST_Command(eCommandType = E_CommandType.INITIALIZE, data = None)
-        stcommandDataManager           = ST_Command(eCommandType = E_CommandType.INITIALIZE, data = None)
-        stcommandCommunicationManager  = ST_Command(eCommandType = E_CommandType.INITIALIZE, data = None)
+        stcommandGuiManager            = ST_Command(eCommandType = E_GUICommandType.INITIALIZE, data = None)
+        stcommandDataManager           = ST_Command(eCommandType = E_DataCommandType.INITIALIZE, data = None)
+        stcommandCommunicationManager  = ST_Command(eCommandType = E_CommunicationCommandType.INITIALIZE, data = None)
 
         self.clsGUIManager.mExecuteCommand(stcommandGuiManager)
         self.clsDataManager.mExecuteCommand(stcommandDataManager)
