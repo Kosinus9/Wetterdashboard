@@ -27,6 +27,7 @@ class CLS_GUIManager(CLS_GenericManager):
         super().__init__(on_event, clsLogger)
         backgroundPath                  = Path(__file__).resolve().parents[1] /"background"
         app.add_static_files('/background', str(backgroundPath))
+        self._stWeatherData             = None
         self._mainContainer             = None
         self._headerContainer           = None
         self._leftContainer             = None
@@ -99,6 +100,10 @@ class CLS_GUIManager(CLS_GenericManager):
 #######################################################################
 # Prüft die Benutzereingabe und meldet eine Stadtsuche an den Application Manager
     def mUserEntry(self, cityName) -> None:
+
+        if not isinstance(cityName, str):
+            return
+        
         cityName = cityName.strip() # Führende und nachfolgende Leerzeichen entfernen
         if not cityName:
             return
@@ -115,12 +120,12 @@ class CLS_GUIManager(CLS_GenericManager):
         if self._mainContainer is None:
             self._mainContainer        = ui.column().classes('w-full')
 
-        with self._mainContainer:
-            self._headerContainer      = ui.row().classes('w-full')
-            with ui.grid().classes('w-full').style('grid-template-columns: 20fr 40fr 40fr;'):
-                self._leftContainer    = ui.column().classes('w-full')
-                self._centerContainer  = ui.column().classes('w-full')
-                self._rightContainer   = ui.column().classes('w-full')
+            with self._mainContainer:
+                self._headerContainer      = ui.row().classes('w-full')
+                with ui.grid().classes('w-full').style('grid-template-columns: 20fr 40fr 40fr;'):
+                    self._leftContainer    = ui.column().classes('w-full')
+                    self._centerContainer  = ui.column().classes('w-full')
+                    self._rightContainer   = ui.column().classes('w-full')
 
 #######################################################################
 # Erstellt das Stadtsuchmodul und verarbeitet die Benutzereingabe
