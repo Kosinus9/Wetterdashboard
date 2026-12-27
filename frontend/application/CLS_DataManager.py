@@ -55,7 +55,7 @@ class CLS_DataManager(CLS_GenericManager):
 
             case _:
                 self._clsLogger.mLog(source  = "CLS_DataManager.mExecuteCommand", level = "ERROR",
-                                     message = f"Unbekannter Befehl: {self._jsonFilePath}") 
+                                     message = f"Unbekannter Befehl: {stCommand.eCommandType.name}") 
 
 #######################################################################
 # Property um Zugriff auf die verarbeiteten Wetterdaten                               
@@ -90,7 +90,9 @@ class CLS_DataManager(CLS_GenericManager):
         except OSError as error:
             self._clsLogger.mLog(source  = "CLS_DataManager.mReceiveData", level = "ERROR",
                                  message = f"Fehler beim Lesen der Datei: {error}")
-
+        except UnicodeDecodeError as error:
+            self._clsLogger.mLog(source  = "CLS_DataManager.mReceiveData", level = "ERROR",
+                                 message = f"Fehler beim Lesen der Datei: {error}")
 #######################################################################
 #
     def mValidateAndBuildDataStructure(self, dataKey: str, dataStructure: type) -> dict:

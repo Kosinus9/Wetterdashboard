@@ -95,7 +95,9 @@ class CLS_ApplicationManager:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
                     stCommand = ST_Command(eCommandType = E_GUICommandType.DISPLAY_ERROR, data = stEvent.data)
                     self.clsGUIManager.mExecuteCommand(stCommand)
-
+                   
+# python -m unittest discover -s tests/integration -v
+# python -m unittest discover -s tests -p "test_*.py" -v
 ############################## Ereignisse des GUI Managers#############################
             case E_GUIEventType.INITIALIZED:
                 if stEvent.eSource == E_Source.GUI_MANAGER:

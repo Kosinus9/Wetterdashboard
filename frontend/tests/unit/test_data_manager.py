@@ -294,3 +294,67 @@ class CLS_DataManagerTests(unittest.TestCase):
         kwargs = self.clsLogger.mLog.call_args.kwargs
         self.assertEqual(kwargs["level"], "ERROR")
         self.assertIn("Unbekannter Befehl", kwargs["message"])
+
+    def test_log_nennt_den_abgelehnten_befehl(self):
+        eCommandType = E_GUICommandType.UPDATE_GUI
+        self.clsDataManager.mExecuteCommand(ST_Command(eCommandType))
+        self.clsLogger.mLog.assert_called_once()
+        self.assertIn(eCommandType.name, self.clsLogger.mLog.call_args.kwargs["message"])
+
+    def test_ungueltige_utf8_datei_wird_als_lesefehler_protokolliert(self):
+        self.clsPath.write_bytes(b'{"Ort": "\xff"}')
+        self.clsDataManager.mReceiveData()
+        self.assertIsNone(self.clsDataManager._rawData)
+        self.clsCallback.assert_not_called()
+        self.clsLogger.mLog.assert_called_once()
+        self.assertEqual(self.clsLogger.mLog.call_args.kwargs["level"], "ERROR")
+
+    def test_cache_ablauf_entfernt_nur_die_betroffene_stadt(self):
+        with patch("time.monotonic", side_effect=[0, 100, 901, 901]):
+            self.clsDataManager.mStoreWeatherData("Berlin", ST_WeatherData(
+                ST_LocationData("Berlin", "DE", "Berlin", 52.52, 13.41, "Europe/Berlin"), None))
+            self.clsDataManager.mStoreWeatherData("München", self.stWeatherData)
+            self.clsDataManager.mCheckCache("Berlin")
+            self.clsDataManager.mCheckCache("Berlin")
+            self.clsDataManager.mCheckCache("München")
+
+        self.assertEqual(self.clsCallback.call_args_list, [
+            call(ST_Event(E_Source.DATA_MANAGER, E_DataEventType.CACHE_OLD, "Berlin")),
+            call(ST_Event(E_Source.DATA_MANAGER, E_DataEventType.CACHE_MISS, "Berlin")),
+            call(ST_Event(E_Source.DATA_MANAGER, E_DataEventType.CACHE_HIT, "München")),
+        ])
+        self.assertEqual(set(self.clsDataManager._weatherCache), {"münchen"})
+        self.assertIs(self.clsDataManager.P_WriteWeatherData, self.stWeatherData)
+
+    def test_aktualisierte_daten_erneuern_cache_gueltigkeit(self):
+        with patch("time.monotonic", side_effect=[0, 800, 901]):
+            self.clsDataManager.mStoreWeatherData("München", ST_WeatherData(self.stLocationData, None))
+            self.clsDataManager.mStoreWeatherData("MÜNCHEN", self.stWeatherData)
+            self.clsDataManager.mCheckCache("München")
+        self.mAssertEvent(E_DataEventType.CACHE_HIT, "München")
+        self.assertIs(self.clsDataManager.P_WriteWeatherData, self.stWeatherData)
+
+    def test_fehlende_und_unerwartete_felder_gleichzeitig(self):
+        location = self.rawData["LocationData"]
+        del location["country"], location["city_name"]
+        location.update({"z": 1, "a": 2})
+        self.mCheckValidation(self.rawData, missing=("city_name", "country"), unexpected=("a", "z"))
+
+    def test_unvollstaendiges_wetter_erhaelt_gueltigen_standort(self):
+        del self.rawData["CurrentWeather"]["temperature"]
+        self.clsDataManager._rawData = self.rawData
+        self.clsDataManager.mProcessWeatherData()
+        self.mAssertEvent(E_DataEventType.WEATHER_DATA_READY, "München")
+        self.assertEqual(self.clsDataManager.P_WriteWeatherData, ST_WeatherData(self.stLocationData, None))
+
+    def test_ungueltiger_standort_ueberschreibt_keinen_cache_eintrag(self):
+        self.clsDataManager.mStoreWeatherData("München", self.stWeatherData)
+        vorher = self.clsDataManager._weatherCache["münchen"].copy()
+        del self.rawData["LocationData"]["country"]
+        self.clsDataManager._rawData = self.rawData
+        self.clsDataManager.mProcessWeatherData()
+        self.assertEqual(self.clsDataManager._weatherCache, {"münchen": vorher})
+        self.clsCallback.assert_called_once()
+        stEvent = self.clsCallback.call_args.args[0]
+        self.assertEqual(stEvent.eEventType, E_DataEventType.ERROR_OCCURRED)
+        self.assertEqual(stEvent.data.eErrorCode, E_ErrorCode.DATA_VALIDATION_ERROR)
