@@ -98,6 +98,11 @@ class CLS_DataManager(CLS_GenericManager):
         validationResult = {"isValid": False, "missingFields": [], "unexpectedFields": [], 
                             "error": None, "data": None}
 
+        # Rohdatenformat prüfen
+        if not isinstance(self._rawData, dict):
+            validationResult["error"] = "Invalid raw data format"
+            return validationResult
+        
         # 1 Schlusselwort prüfen
         if dataKey not in self._rawData:
             validationResult["error"] = "Key not found in raw data"
@@ -139,7 +144,9 @@ class CLS_DataManager(CLS_GenericManager):
         locationDataResult = self.mValidateAndBuildDataStructure("LocationData",ST_LocationData)
         stLocationData     = locationDataResult["data"]
 
-        if stLocationData is None:
+        if (stLocationData is None
+            or not isinstance(stLocationData.city_name, str)
+            or not stLocationData.city_name.strip()):
             stError = ST_Error(eSource      = E_Source.DATA_MANAGER,
                                eErrorCode   = E_ErrorCode.DATA_VALIDATION_ERROR,
                                description  = "Ungültige oder fehlende Standortdaten",
