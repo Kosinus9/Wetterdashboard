@@ -1,5 +1,6 @@
 import json
 import time
+from datetime                                                               import datetime
 from pathlib                                                                import Path
 from dataclasses                                                            import fields, MISSING
 from infrastructure.CLS_Logger                                              import CLS_Logger
@@ -10,8 +11,11 @@ from domain.DUT.STRUCT.ST_Event                                             impo
 from domain.DUT.STRUCT.Struct_WeatherData.ST_CurrentWeatherData             import ST_CurrentWeatherData
 from domain.DUT.STRUCT.Struct_WeatherData.ST_LocationData                   import ST_LocationData
 from domain.DUT.STRUCT.ST_WeatherData                                       import ST_WeatherData
+from domain.DUT.STRUCT.ST_Error                                             import ST_Error
 from domain.DUT.ENUM.E_DataCommandType                                      import E_DataCommandType
 from domain.DUT.ENUM.E_DataEventType                                        import E_DataEventType
+from domain.DUT.ENUM.E_ErrorSeverity                                        import E_ErrorSeverity
+from domain.DUT.ENUM.E_ErrorCode                                            import E_ErrorCode
 
 
 """ 
@@ -123,8 +127,7 @@ class CLS_DataManager(CLS_GenericManager):
 
         #7 datastuctur erstellen
         if validationResult["isValid"]:
-            filteredData = {key: value for key, value in data.items()
-                            if key in expectedFields}
+            filteredData = {key: value for key, value in data.items() if key in expectedFields}
             validationResult["data"] = dataStructure(**filteredData)
 
         return validationResult
@@ -133,9 +136,18 @@ class CLS_DataManager(CLS_GenericManager):
 # Verarbeitet die empfangenen Wetterdaten
     def mProcessWeatherData(self) -> None:
               
-        locationDataResult           = self.mValidateAndBuildDataStructure("LocationData",ST_LocationData)
-        stLocationData               = locationDataResult["data"]
+        locationDataResult = self.mValidateAndBuildDataStructure("LocationData",ST_LocationData)
+        stLocationData     = locationDataResult["data"]
 
+        if stLocationData is None:
+            stError = ST_Error(eSource      = E_Source.DATA_MANAGER,
+                               eErrorCode   = E_ErrorCode.DATA_VALIDATION_ERROR,
+                               description  = "Ungültige oder fehlende Standortdaten",
+                               eSeverity    = E_ErrorSeverity.LOW,timestamp = datetime.now())
+
+            self.mReportError(stError)
+            return
+    
         currentWeatherDataResult     = self.mValidateAndBuildDataStructure("CurrentWeather",ST_CurrentWeatherData)
         stCurrentWeatherData         = currentWeatherDataResult["data"]
         
@@ -145,13 +157,13 @@ class CLS_DataManager(CLS_GenericManager):
 
         ################### Verarbeitete Wetterdaten im Cache speichern ###########################
         if stLocationData is not None:
-            self.mStoreWeatherData(cityName = stLocationData.city_name, 
+            self.mStoreWeatherData(cityName           = stLocationData.city_name, 
                                    stStoreWeatherData = self._stWeatherData)
         ###########################################################################################
         
-        stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.WEATHER_DATA_READY, 
-                            data = stLocationData.city_name)
-        self.mReportEvent(stEvent) 
+            stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.WEATHER_DATA_READY, 
+                               data    = stLocationData.city_name)
+            self.mReportEvent(stEvent) 
 
         """ Debug
         self._clsLogger.mLog(source  = "CLS_DataManager.mProcessWeatherData",level = "INFO",
@@ -180,13 +192,13 @@ class CLS_DataManager(CLS_GenericManager):
             if dataAge <= self._cacheTTL:
                 self._stWeatherData = cacheEntry["weatherData"]
                 stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.CACHE_HIT, 
-                                   data = cityName)
+                                   data    = cityName)
             else:
                 stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.CACHE_OLD, 
-                                   data = cityName)
+                                   data    = cityName)
                 del self._weatherCache[cacheKey] # Abgelaufenen Cache-Eintrag entfernen
         else:
             stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.CACHE_MISS, 
-                               data = cityName)
+                               data    = cityName)
         self.mReportEvent(stEvent) 
   
