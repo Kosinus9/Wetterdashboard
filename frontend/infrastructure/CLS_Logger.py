@@ -26,7 +26,7 @@ class CLS_Logger:
                                                     datefmt="%Y-%m-%d %H:%M:%S"
                                                   ))
         self._clsLogger.addHandler(clsHandler)
-        self._clsHandler = clsHandler
+        self._clsHandler   = clsHandler
         self._clsWriteLock = Lock()
 
 #######################################################################
@@ -34,11 +34,10 @@ class CLS_Logger:
     def mLog(self, source: str, level: str, message: str) -> None:
     
         levels = {
-                    "DEBUG":        logging.DEBUG,  "INFO":     logging.INFO,
-                    "WARNING":      logging.WARNING,"ERROR":    logging.ERROR, 
-                    "CRITICAL":     logging.CRITICAL,
+                    "DEBUG":      logging.DEBUG,  "INFO":     logging.INFO,
+                    "WARNING":    logging.WARNING,"ERROR":    logging.ERROR, 
+                    "CRITICAL":   logging.CRITICAL,
                  }
-
         
         display_level     = str(level)
         log_level         = levels.get(display_level)
@@ -52,7 +51,7 @@ class CLS_Logger:
                                                 self._clsLogger.name, log_level, 
                                                 __file__, 0, message, (), None,
                                                 extra={"display_level": display_level, "source": source}
-                                        )
+                                              )
 
         # Größenprüfung, Archivierung und Schreiben gehören zu einem Vorgang.
         with self._clsWriteLock:
@@ -81,8 +80,8 @@ class CLS_Logger:
         clsHandler.close()
 
         while True:
-            suffix = f"_{counter}" if counter else ""
-            clsArchive = clsLogFile.with_name(f"{archive_stem}{suffix}{clsLogFile.suffix}")
+            suffix        = f"_{counter}" if counter else ""
+            clsArchive    = clsLogFile.with_name(f"{archive_stem}{suffix}{clsLogFile.suffix}")
             try:
                 if os.name == "nt":
                     clsLogFile.rename(clsArchive)
