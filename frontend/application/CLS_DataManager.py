@@ -42,8 +42,8 @@ class CLS_DataManager(CLS_GenericManager):
     def mExecuteCommand(self, stCommand: ST_Command) -> None: # ST_Command : eCommandType and stData
         match stCommand.eCommandType:
             case E_DataCommandType.INITIALIZE:           #
-                self.mReceiveData()
-
+                self.mReceiveData() ################# Must be change 
+                                    ################# only for simulation
             case E_DataCommandType.LOAD_RAW_DATA:
                 self.mReceiveData( )
 
