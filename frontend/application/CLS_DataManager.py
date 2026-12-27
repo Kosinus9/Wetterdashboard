@@ -148,6 +148,10 @@ class CLS_DataManager(CLS_GenericManager):
             self.mStoreWeatherData(cityName = stLocationData.city_name, 
                                    stStoreWeatherData = self._stWeatherData)
         ###########################################################################################
+        
+        stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.WEATHER_DATA_READY, 
+                            data = stLocationData.city_name)
+        self.mReportEvent(stEvent) 
 
         """ Debug
         self._clsLogger.mLog(source  = "CLS_DataManager.mProcessWeatherData",level = "INFO",
@@ -175,14 +179,14 @@ class CLS_DataManager(CLS_GenericManager):
 
             if dataAge <= self._cacheTTL:
                 self._stWeatherData = cacheEntry["weatherData"]
-                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataCommandType.CACHE_HIT, 
+                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.CACHE_HIT, 
                                    data = cityName)
             else:
-                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataCommandType.CACHE_OLD, 
+                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.CACHE_OLD, 
                                    data = cityName)
                 del self._weatherCache[cacheKey] # Abgelaufenen Cache-Eintrag entfernen
         else:
-            stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataCommandType.CACHE_MISS, 
+            stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataEventType.CACHE_MISS, 
                                data = cityName)
         self.mReportEvent(stEvent) 
   

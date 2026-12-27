@@ -9,7 +9,7 @@ from domain.DUT.STRUCT.ST_Event                         import ST_Event
 from domain.DUT.ENUM.E_Source                           import E_Source
 from domain.DUT.ENUM.E_WeatherBackground                import E_WeatherBackground
 from domain.DUT.ENUM.E_GUICommandType                   import E_GUICommandType
-
+from domain.DUT.ENUM.E_GUIEventType                     import E_GUIEventType
 
 """ 
 Verwaltet Layout und Benutzerinteraktionen 
@@ -25,7 +25,7 @@ class CLS_GUIManager(CLS_GenericManager):
 
     def __init__(self, on_event, clsLogger: CLS_Logger):
         super().__init__(on_event, clsLogger)
-        backgroundPath                  = Path(__file__).resolve().parents[1] / "background"
+        backgroundPath                  = Path(__file__).resolve().parents[1] /"background"
         app.add_static_files('/background', str(backgroundPath))
         self._mainContainer             = None
         self._headerContainer           = None
@@ -94,6 +94,21 @@ class CLS_GUIManager(CLS_GenericManager):
         self.mCenter()
         self.mRight()
 
+
+
+#######################################################################
+# Prüft die Benutzereingabe und meldet eine Stadtsuche an den Application Manager
+    def mUserEntry(self, cityName) -> None:
+        cityName = cityName.strip() # Führende und nachfolgende Leerzeichen entfernen
+        if not cityName:
+            return
+        stEvent = ST_Event(eSource= E_Source.GUI_MANAGER, eEventType= E_GUIEventType.CITY_SEARCH, data= cityName)
+        self.mReportEvent(stEvent) 
+
+#######################################################################
+######################## Dashboard Module #############################
+#######################################################################
+
 #######################################################################
 # Erstellt den Hauptcontainer für das Dashboard
     def mCreateMainContainer(self) -> None:
@@ -106,19 +121,6 @@ class CLS_GUIManager(CLS_GenericManager):
                 self._leftContainer    = ui.column().classes('w-full')
                 self._centerContainer  = ui.column().classes('w-full')
                 self._rightContainer   = ui.column().classes('w-full')
-
-#######################################################################
-# Prüft die Benutzereingabe und meldet eine Stadtsuche an den Application Manager
-    def mUserEntry(self, cityName) -> None:
-        cityName = cityName.strip() # Führende und nachfolgende Leerzeichen entfernen
-        if not cityName:
-            return
-        stEvent = ST_Event(eSource= E_Source.GUI_MANAGER, eEventType= E_GUICommandType.CITY_SEARCH, data= cityName)
-        self.mReportEvent(stEvent) 
-
-#######################################################################
-######################## Dashboard Module #############################
-#######################################################################
 
 #######################################################################
 # Erstellt das Stadtsuchmodul und verarbeitet die Benutzereingabe
@@ -136,7 +138,8 @@ class CLS_GUIManager(CLS_GenericManager):
                                            value:          element.set_value(value), 
                                            value           = "")
 
-#######################################################################        
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 # Modul Wetterzusammenfassung
     def mHeader(self) -> None:
         with self._headerContainer:
@@ -150,7 +153,8 @@ class CLS_GUIManager(CLS_GenericManager):
             
            # self.clsWeatherSummaryModule.mUpdateData( field_updates  = { "temperature": "Temperatur: 22°C"})
 
-#######################################################################
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST
 # Modul Wetterzusammenfassung
     def mLeftModule(self) -> None:
         with self._leftContainer:
@@ -165,7 +169,8 @@ class CLS_GUIManager(CLS_GenericManager):
             self.clsLeftModule.mAddField(field_name       = "Karte",element_type    = ui.label,
                                           update_callback = self.mUpdateText,value = "Welt: 20°C")
             
-#######################################################################
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST
 # Modul Wetterzusammenfassung
     def mCenter(self) -> None:
         with self._centerContainer:
@@ -174,7 +179,8 @@ class CLS_GUIManager(CLS_GenericManager):
             self.clsCenterModule.mAddField(field_name      = "Stündliche Vorhersage",element_type = ui.label,
                                            update_callback = self.mUpdateText,value = "Temperatur: 20°C")
 
-#######################################################################
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
+######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST
 # Modul Wetterzusammenfassung
     def mRight(self) -> None:
         with self._rightContainer:
@@ -183,6 +189,8 @@ class CLS_GUIManager(CLS_GenericManager):
             self.clsRightModule.mAddField(field_name      = "wind_speed",element_type = ui.label,
                                           update_callback = self.mUpdateText, value = "Windgeschwindigkeit: 12 Km/h")
 
+#######################################################################
+#                      BACKGROUND 
 #######################################################################
 # Hintergrund aktualisieren
     def mUpdateBackground(self,eWeatherBackground: E_WeatherBackground) -> None:

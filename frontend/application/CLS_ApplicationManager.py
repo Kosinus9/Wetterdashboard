@@ -78,7 +78,7 @@ class CLS_ApplicationManager:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
                     self.mTransferWeatherData()
                     stCommand = ST_Command(eCommandType = E_GUICommandType.UPDATE_GUI, data = stEvent.data)
-                    self.clsDataManager.mExecuteCommand(stCommand)
+                    self.clsGUIManager.mExecuteCommand(stCommand)
 
             case E_DataEventType.CACHE_MISS | E_DataEventType.CACHE_OLD:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
