@@ -113,7 +113,7 @@ class CLS_GUIManager(CLS_GenericManager):
         cityName = cityName.strip() # Führende und nachfolgende Leerzeichen entfernen
         if not cityName:
             return
-        stEvent = ST_Event(eSource= E_Source.GUI_MANAGER, eEventType= E_EventType.CITY_SEARCH, data= cityName)
+        stEvent = ST_Event(eSource= E_Source.GUI_MANAGER, eEventType= E_GUICommandType.CITY_SEARCH, data= cityName)
         self.mReportEvent(stEvent) 
 
 #######################################################################

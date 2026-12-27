@@ -22,4 +22,4 @@ class CLS_CommunicationManager(CLS_GenericManager):
             
             case _:
                 self._clsLogger.mLog(source  = "CLS_CommunicationManager.mExecuteCommand",level = "ERROR",
-                                     message = f"Unbekannter Befehl: {self._jsonFilePath}")
+                                     message = f"Unbekannter Befehl: {stCommand.eCommandType}")

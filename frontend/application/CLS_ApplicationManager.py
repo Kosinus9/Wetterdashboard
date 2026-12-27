@@ -39,96 +39,86 @@ class CLS_ApplicationManager:
             # Ereignisse des Communication Managers
             case E_CommunicationEventType.INITIALIZED:
                 if stEvent.eSource == E_Source.COMMUNICATION_MANAGER:
-                    # TODO: Folgeschritt nach der Initialisierung festlegen.
-                    pass
+                    stCommand = ST_Command(eCommandType = E_CommunicationCommandType.CHECK_CONNECTION, data = None)
+                    self.clsCommunicationManager.mExecuteCommand(stCommand)
 
             case E_CommunicationEventType.CONNECTION_ESTABLISHED:
                 if stEvent.eSource == E_Source.COMMUNICATION_MANAGER:
-                    # TODO: Folgeschritt nach dem Verbindungsaufbau festlegen.
-                    pass
+                    self._clsLogger.mLog(source  = "CLS_ApplicationManager.mOnEvent",
+                                         level   = "INFO",
+                                         message = "Verbindung zum Backend hergestellt")
 
             case E_CommunicationEventType.CITY_FOUND:
                 if stEvent.eSource == E_Source.COMMUNICATION_MANAGER:
-                    # TODO: Folgeschritt nach erfolgreicher Stadtsuche festlegen.
-                    pass
+                    for eCommandType in (E_CommunicationCommandType.GET_CURRENT_WEATHER,
+                                         E_CommunicationCommandType.GET_HOURLY_FORECAST):
+                        stCommand = ST_Command(eCommandType = eCommandType, data = stEvent.data)
+                        self.clsCommunicationManager.mExecuteCommand(stCommand)
 
-            case E_CommunicationEventType.CURRENT_WEATHER_AVAILABLE:
+            case (E_CommunicationEventType.CURRENT_WEATHER_AVAILABLE |
+                  E_CommunicationEventType.HOURLY_FORECAST_RECEIVED):
                 if stEvent.eSource == E_Source.COMMUNICATION_MANAGER:
                     stCommand = ST_Command(eCommandType = E_DataCommandType.LOAD_RAW_DATA, 
                                            data = stEvent.data)
                     self.clsDataManager.mExecuteCommand(stCommand)
 
-            case E_CommunicationEventType.HOURLY_FORECAST_RECEIVED:
-                if stEvent.eSource == E_Source.COMMUNICATION_MANAGER:
-                    # TODO: Verarbeitung der stündlichen Vorhersage festlegen.
-                    pass
-
             case E_CommunicationEventType.ERROR_OCCURRED:
                 if stEvent.eSource == E_Source.COMMUNICATION_MANAGER:
-                    # TODO: Reaktion auf den gemeldeten Fehler festlegen.
-                    pass
+                    stCommand = ST_Command(eCommandType = E_GUICommandType.DISPLAY_ERROR, data = stEvent.data)
+                    self.clsGUIManager.mExecuteCommand(stCommand)
 
 ############################### Ereignisse des Data Managers##############################################
             case E_DataEventType.INITIALIZED:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
-                    # TODO: Folgeschritt nach der Initialisierung festlegen.
-                    pass
+                    self._clsLogger.mLog(source  = "CLS_ApplicationManager.mOnEvent",
+                                         level   = "INFO",
+                                         message = "Data Manager initialisiert und bereit für Cache Abfragen")
 
-            case E_DataEventType.CACHE_HIT:
+            case E_DataEventType.CACHE_HIT | E_DataEventType.WEATHER_DATA_READY:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
                     self.mTransferWeatherData()
+                    stCommand = ST_Command(eCommandType = E_GUICommandType.UPDATE_GUI, data = stEvent.data)
+                    self.clsDataManager.mExecuteCommand(stCommand)
 
-            case E_DataEventType.CACHE_MISS:
+            case E_DataEventType.CACHE_MISS | E_DataEventType.CACHE_OLD:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
                     stCommand = ST_Command(eCommandType = E_CommunicationCommandType.SEARCH_CITY,
                                            data = stEvent.data)
-                    # TODO: Kommando ausführen, sobald der Communication Manager SEARCH_CITY unterstützt.
-                    pass
-
-            case E_DataEventType.CACHE_OLD:
-                if stEvent.eSource == E_Source.DATA_MANAGER:
-                    stCommand = ST_Command(eCommandType = E_CommunicationCommandType.SEARCH_CITY,
-                                           data = stEvent.data)
-                    # TODO: Kommando ausführen, sobald der Communication Manager SEARCH_CITY unterstützt.
-                    pass
+                    self.clsCommunicationManager.mExecuteCommand(stCommand)
 
             case E_DataEventType.RAW_DATA_LOADED:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
-                    stCommand = ST_Command(eCommandType = E_DataCommandType.PROCESS_DATA,
-                                           data = None)
+                    stCommand = ST_Command(eCommandType = E_DataCommandType.PROCESS_DATA, data = None)
                     self.clsDataManager.mExecuteCommand(stCommand)
-
-            case E_DataEventType.WEATHER_DATA_READY:
-                if stEvent.eSource == E_Source.DATA_MANAGER:
-                    # TODO: Weitergabe der verarbeiteten Wetterdaten festlegen.
-                    pass
-
+   
             case E_DataEventType.ERROR_OCCURRED:
                 if stEvent.eSource == E_Source.DATA_MANAGER:
-                    # TODO: Reaktion auf den gemeldeten Fehler festlegen.
-                    pass
+                    stCommand = ST_Command(eCommandType = E_GUICommandType.DISPLAY_ERROR, data = stEvent.data)
+                    self.clsGUIManager.mExecuteCommand(stCommand)
 
 ############################## Ereignisse des GUI Managers#############################
             case E_GUIEventType.INITIALIZED:
                 if stEvent.eSource == E_Source.GUI_MANAGER:
-                    # TODO: Folgeschritt nach der Initialisierung festlegen.
-                    pass
+                    self._clsLogger.mLog(source  = "CLS_ApplicationManager.mOnEvent",
+                                         level   = "INFO",
+                                         message = "Dashboard initialisiert und bereit für die Stadtsuche")
 
             case E_GUIEventType.CITY_SEARCH:
                 if stEvent.eSource == E_Source.GUI_MANAGER:
-                    stCommand = ST_Command(eCommandType = E_DataCommandType.CHECK_CACHE,
-                                           data = stEvent.data)
+                    stCommand = ST_Command(eCommandType = E_DataCommandType.CHECK_CACHE, data = stEvent.data)
                     self.clsDataManager.mExecuteCommand(stCommand)
 
             case E_GUIEventType.GUI_UPDATED:
                 if stEvent.eSource == E_Source.GUI_MANAGER:
-                    # TODO: Folgeschritt nach der GUI-Aktualisierung festlegen.
-                    pass
+                    self._clsLogger.mLog(source  = "CLS_ApplicationManager.mOnEvent",
+                                         level   = "INFO",
+                                         message = "Dashboard aktualisiert")
 
             case E_GUIEventType.ERROR_OCCURRED:
                 if stEvent.eSource == E_Source.GUI_MANAGER:
-                    # TODO: Reaktion auf den gemeldeten Fehler festlegen.
-                    pass
+                    self._clsLogger.mLog(source  = "CLS_ApplicationManager.mOnEvent",
+                                         level   = "ERROR",
+                                         message = f"GUI-Fehler: {stEvent.data}")
 
 #######################################################################
 #

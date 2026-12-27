@@ -175,14 +175,14 @@ class CLS_DataManager(CLS_GenericManager):
 
             if dataAge <= self._cacheTTL:
                 self._stWeatherData = cacheEntry["weatherData"]
-                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_HIT, 
+                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataCommandType.CACHE_HIT, 
                                    data = cityName)
             else:
-                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_OLD, 
+                stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataCommandType.CACHE_OLD, 
                                    data = cityName)
                 del self._weatherCache[cacheKey] # Abgelaufenen Cache-Eintrag entfernen
         else:
-            stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_EventType.CACHE_MISS, 
+            stEvent = ST_Event(eSource = E_Source.DATA_MANAGER, eEventType = E_DataCommandType.CACHE_MISS, 
                                data = cityName)
         self.mReportEvent(stEvent) 
   
