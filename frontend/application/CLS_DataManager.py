@@ -5,13 +5,13 @@ from pathlib                                                                impo
 from dataclasses                                                            import fields, MISSING
 from infrastructure.CLS_Logger                                              import CLS_Logger
 from core.CLS_GenericManager                                                import CLS_GenericManager
-from domain.DUT.ENUM.E_Source                                               import E_Source
 from domain.DUT.STRUCT.ST_Command                                           import ST_Command 
 from domain.DUT.STRUCT.ST_Event                                             import ST_Event
 from domain.DUT.STRUCT.Struct_WeatherData.ST_CurrentWeatherData             import ST_CurrentWeatherData
 from domain.DUT.STRUCT.Struct_WeatherData.ST_LocationData                   import ST_LocationData
 from domain.DUT.STRUCT.ST_WeatherData                                       import ST_WeatherData
 from domain.DUT.STRUCT.ST_Error                                             import ST_Error
+from domain.DUT.ENUM.E_Source                                               import E_Source
 from domain.DUT.ENUM.E_DataCommandType                                      import E_DataCommandType
 from domain.DUT.ENUM.E_DataEventType                                        import E_DataEventType
 from domain.DUT.ENUM.E_ErrorSeverity                                        import E_ErrorSeverity
@@ -64,11 +64,10 @@ class CLS_DataManager(CLS_GenericManager):
         return self._stWeatherData
 #######################################################################
 
-
 #######################################################################
 # Liest die Wetterdaten aus der JSON-Datei und speichert sie in _rawData (dictionary)
     def mReceiveData(self) -> None:
-        self._rawData                           = None
+        self._rawData                        = None
         try:
             if not self._jsonFilePath.is_file() or self._jsonFilePath.stat().st_size == 0:
                 self._clsLogger.mLog(source  = "CLS_DataManager.mReceiveData", level = "ERROR",
@@ -93,6 +92,7 @@ class CLS_DataManager(CLS_GenericManager):
         except UnicodeDecodeError as error:
             self._clsLogger.mLog(source  = "CLS_DataManager.mReceiveData", level = "ERROR",
                                  message = f"Fehler beim Lesen der Datei: {error}")
+            
 #######################################################################
 #
     def mValidateAndBuildDataStructure(self, dataKey: str, dataStructure: type) -> dict:
@@ -159,10 +159,15 @@ class CLS_DataManager(CLS_GenericManager):
     
         currentWeatherDataResult     = self.mValidateAndBuildDataStructure("CurrentWeather",ST_CurrentWeatherData)
         stCurrentWeatherData         = currentWeatherDataResult["data"]
-        
+
+        ######## YOU CODE HERE ####### YOU CODE HERE ####### YOU CODE HERE ##### YOU CODE HERE ###### 
+        ######## YOU CODE HERE ####### YOU CODE HERE ####### YOU CODE HERE ##### YOU CODE HERE ###### 
+
         self._stWeatherData          = ST_WeatherData(stLocationData       = stLocationData,
                                                       stCurrentWeatherData = stCurrentWeatherData
                                                       )
+
+
 
         ################### Verarbeitete Wetterdaten im Cache speichern ###########################
         if stLocationData is not None:

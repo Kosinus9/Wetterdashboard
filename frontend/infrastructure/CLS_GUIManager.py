@@ -37,7 +37,7 @@ class CLS_GUIManager(CLS_GenericManager):
 
 ############################### Instanziierung der Module ################################
         self.clsCitySearchModule        = CLS_GenericWidgetModule(self._clsLogger)    
-        self.clsHeaderModule            = CLS_GenericWidgetModule(self._clsLogger)
+        self.clsCurrentWeatherModule    = CLS_GenericWidgetModule(self._clsLogger)
         self.clsLeftModule              = CLS_GenericWidgetModule(self._clsLogger)
         self.clsCenterModule            = CLS_GenericWidgetModule(self._clsLogger)
         self.clsRightModule             = CLS_GenericWidgetModule(self._clsLogger)
@@ -85,12 +85,11 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
-        self.mUpdateBackground(E_WeatherBackground.SUNNY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
-
+        self.mUpdateBackground(E_WeatherBackground.CLOUDY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
 ############################ Module auruf ##############################################   
 #       
         self.mCitySearchModule()     
-        self.mHeader()
+        self.mCurrentWeatherModule()
         self.mLeftModule()
         self.mCenter()
         self.mRight()
@@ -146,18 +145,70 @@ class CLS_GUIManager(CLS_GenericManager):
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 # Modul Wetterzusammenfassung
-    def mHeader(self) -> None:
-        with self._headerContainer:
-            self.clsHeaderModule.mConfigureLayout("Header", "100%", "auto" ) 
+   
+    def mCurrentWeatherModule(self) -> None:
+        with self._centerContainer:
+            self.clsCurrentWeatherModule.mConfigureLayout("", "100%", "auto" ) 
+            with self.clsCurrentWeatherModule._container:
+                topContainer    = ui.column().classes('w-full')
+                middleContainer = ui.column().classes('w-full')
+                bottomContainer = ui.grid(columns=3).classes('w-full')
+                with bottomContainer:
+                    with ui.row().classes('items-center gap-2'):
+                        ui.icon('thermostat', size='32px', color='white')
+                        feelsLikeContainer = ui.column().classes('gap-0')
 
-            self.clsHeaderModule.mAddField(field_name      = "city_search", element_type = ui.label,
-                                           update_callback = self.mUpdateText, value     = "NRW: 20°C")
-            
-            self.clsHeaderModule.mAddField(field_name      = "Rosenheim",element_type = ui.label,
-                                           update_callback = self.mUpdateText,value   = "Bayern: 10 km/h")
-            
-           # self.clsWeatherSummaryModule.mUpdateData( field_updates  = { "temperature": "Temperatur: 22°C"})
+                    with ui.row().classes('items-center gap-2'):
+                        ui.icon('water_drop', size='32px', color='white')
+                        humidityContainer = ui.column().classes('gap-0')
 
+                    with ui.row().classes('items-center gap-2'):
+                        ui.icon('speed', size='32px',color='white')
+                        pressureContainer = ui.column().classes('gap-0')
+
+                # topContainer
+                self.clsCurrentWeatherModule.mAddField(
+                    field_name       = "location", element_type = ui.label,
+                    update_callback  = self.mUpdateText,value      = "Wuppertal, Deutschland", 
+                    parent_container = topContainer)
+                self.clsCurrentWeatherModule.mAddField(
+                    field_name       = "timestamp", element_type = ui.label,
+                    update_callback  = self.mUpdateText,value      = "Mardi, 29. Dez 2026 . 09:45", 
+                    parent_container = topContainer)
+
+                # middleContainer
+                self.clsCurrentWeatherModule.mAddField(
+                    field_name       = "temperature", element_type = ui.label,
+                    update_callback  = self.mUpdateText,value      = "20°C", 
+                    parent_container = middleContainer)
+                self.clsCurrentWeatherModule.mAddField(
+                    field_name       = "description", element_type = ui.label,
+                    update_callback  = self.mUpdateText,value      = "Teilweise bewölkt", 
+                    parent_container = middleContainer)
+
+                # bottomContainer
+                with feelsLikeContainer:
+                    ui.label("Gefühlt")
+                self.clsCurrentWeatherModule.mAddField(
+                        field_name       = "feels_like", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
+                        update_callback  = self.mUpdateText,value      = "10°C", 
+                        parent_container = feelsLikeContainer)
+                
+                with humidityContainer:
+                    ui.label("Luftfeuchte")                
+                self.clsCurrentWeatherModule.mAddField(
+                        field_name       = "humidity", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
+                        update_callback  = self.mUpdateText,value      = "75%", 
+                        parent_container = humidityContainer)
+                
+                with pressureContainer:
+                    ui.label("Luftdruck").classes('text-base text-white')                
+                self.clsCurrentWeatherModule.mAddField(
+                        field_name       = "pressure", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
+                        update_callback  = self.mUpdateText,value      = "1015 hPa", 
+                        parent_container = pressureContainer)
+            
+           
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST
 # Modul Wetterzusammenfassung

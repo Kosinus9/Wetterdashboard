@@ -26,33 +26,26 @@ class CLS_GenericWidgetModule:
 
 #######################################################################
 # Konfiguriert den Titel und die Abmessungen des Containers
-    def mConfigureLayout(
-                            self,
-                            title:  str,
-                            width:  str,
-                            height: str
-                            ) -> None:
+    def mConfigureLayout(self, title: str, width: str,height: str) -> None:
 
         self.mCreateContainer()                 # Stellt sicher, dass die Karte vor der Gestaltung existiert
-        self._container.style(                  # Setzt Breite und Höhe der Karte als CSS-Werte
-                                f"width: {width}; height: {height};"
-                                )
+        self._container.style( f"width: {width}; height: {height};") # Setzt Breite und Höhe der Karte als CSS-Werte
 
-        if self._title is None:                 # Legt den Titel nur beim ersten Aufruf an
-            with self._container:               # Macht die Karte zum Ziel für neue UI-Elemente
-                self._title = ui.label(title)   # Erstellt das Textlabel und speichert die Referenz
+        if title:
+            if self._title is None:                 # Legt den Titel nur beim ersten Aufruf an
+                with self._container:               # Macht die Karte zum Ziel für neue UI-Elemente
+                    self._title = ui.label(title)   # Erstellt das Textlabel und speichert die Referenz
+            else:
+                self._title.set_text(title)         # Ändert nur den Text des vorhandenen Labels
         else:
-            self._title.set_text(title)         # Ändert nur den Text des vorhandenen Labels
+            if self._title is not None:             # 
+                self._title.delete()
+                self._title = None
 
 #######################################################################
 # Erstellt ein Anzeigefeld oder aktualisiert seinen Wert
-    def mAddField(
-                    self,
-                    field_name:       str,
-                    element_type,
-                    update_callback,
-                    value:            Any = None
-                    ) -> None:
+    def mAddField(self, field_name: str, element_type, update_callback, 
+                  value: Any = None, parent_container = None) -> None:
         
         self.mCreateContainer()
 
@@ -62,13 +55,15 @@ class CLS_GenericWidgetModule:
             callback = field["update"]
             callback(element, value)            # Verwendet den beim Anlegen gespeicherten Callback
         else:
-            with self._container:               # Erstellt das neue Feld innerhalb der Karte
-                element = element_type(value)
+            if parent_container is not None:
+                target_container = parent_container
+            else:
+                target_container = self._container
 
-            self._fields[field_name] = {
-                "element": element,
-                "update": update_callback
-            }
+        with target_container:
+            element = element_type(value)
+
+        self._fields[field_name] = {"element": element, "update": update_callback}
 
 #######################################################################
 # Entfernt einzelne oder mehrere Anzeigefelder und behält Container und Titel bei
