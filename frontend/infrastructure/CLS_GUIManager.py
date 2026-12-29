@@ -28,7 +28,7 @@ class CLS_GUIManager(CLS_GenericManager):
         backgroundPath                  = Path(__file__).resolve().parents[1] /"background"
         iconsPath                       = backgroundPath / "icons"
         app.add_static_files('/background', str(backgroundPath))
-        app.add_static_files('/icons', str(iconsPath))
+        #app.add_static_files('/icons', str(iconsPath))
 
         self._stWeatherData             = None
         self._mainContainer             = None
@@ -92,7 +92,7 @@ class CLS_GUIManager(CLS_GenericManager):
 ############################ Module auruf ##############################################   
 #       
         self.mCitySearchModule()     
-        self.mCurrentWeatherModule()
+       # self.mCurrentWeatherModule()
         self.mLeftModule()
         self.mCenter()
         self.mRight()
@@ -181,7 +181,7 @@ class CLS_GUIManager(CLS_GenericManager):
 
                 # middle Container
                 with middleContainer:
-                    ui.image('/icons/partly_cloudy.png').classes('w-24') # Wetter-Icon
+                   # ui.image('/icons/partly_cloudy.png').classes('w-24') # Wetter-Icon
                     temperatureContainer = ui.column().classes('gap-0')
                     
                 self.clsCurrentWeatherModule.mAddField(
