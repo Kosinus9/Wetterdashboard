@@ -26,7 +26,10 @@ class CLS_GUIManager(CLS_GenericManager):
     def __init__(self, on_event, clsLogger: CLS_Logger):
         super().__init__(on_event, clsLogger)
         backgroundPath                  = Path(__file__).resolve().parents[1] /"background"
+        iconsPath                       = backgroundPath / "icons"
         app.add_static_files('/background', str(backgroundPath))
+        app.add_static_files('/icons', str(iconsPath))
+
         self._stWeatherData             = None
         self._mainContainer             = None
         self._headerContainer           = None
@@ -150,8 +153,8 @@ class CLS_GUIManager(CLS_GenericManager):
         with self._centerContainer:
             self.clsCurrentWeatherModule.mConfigureLayout("", "100%", "auto" ) 
             with self.clsCurrentWeatherModule._container:
-                topContainer    = ui.column().classes('w-full')
-                middleContainer = ui.column().classes('w-full')
+                topContainer    = ui.column().classes('w-full')     
+                middleContainer = ui.row().classes('w-full items-center')          
                 bottomContainer = ui.grid(columns=3).classes('w-full')
                 with bottomContainer:
                     with ui.row().classes('items-center gap-2'):
@@ -166,7 +169,7 @@ class CLS_GUIManager(CLS_GenericManager):
                         ui.icon('speed', size='32px',color='white')
                         pressureContainer = ui.column().classes('gap-0')
 
-                # topContainer
+                 # top Container
                 self.clsCurrentWeatherModule.mAddField(
                     field_name       = "location", element_type = ui.label,
                     update_callback  = self.mUpdateText,value      = "Wuppertal, Deutschland", 
@@ -176,36 +179,40 @@ class CLS_GUIManager(CLS_GenericManager):
                     update_callback  = self.mUpdateText,value      = "Mardi, 29. Dez 2026 . 09:45", 
                     parent_container = topContainer)
 
-                # middleContainer
+                # middle Container
+                with middleContainer:
+                    ui.image('/icons/partly_cloudy.png').classes('w-24') # Wetter-Icon
+                    temperatureContainer = ui.column().classes('gap-0')
+                    
                 self.clsCurrentWeatherModule.mAddField(
-                    field_name       = "temperature", element_type = ui.label,
-                    update_callback  = self.mUpdateText,value      = "20°C", 
-                    parent_container = middleContainer)
+                    field_name       = "temperature", element_type = lambda value: ui.label(value).classes('text-5xl font-bold'),
+                    update_callback  = self.mUpdateText,value = "20°C", 
+                    parent_container = temperatureContainer)
                 self.clsCurrentWeatherModule.mAddField(
-                    field_name       = "description", element_type = ui.label,
-                    update_callback  = self.mUpdateText,value      = "Teilweise bewölkt", 
-                    parent_container = middleContainer)
+                    field_name       = "description", element_type = lambda value: ui.label(value).classes('text-base'),
+                    update_callback  = self.mUpdateText,value = "Teilweise bewölkt", 
+                    parent_container = temperatureContainer)
 
                 # bottomContainer
                 with feelsLikeContainer:
                     ui.label("Gefühlt")
                 self.clsCurrentWeatherModule.mAddField(
                         field_name       = "feels_like", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
-                        update_callback  = self.mUpdateText,value      = "10°C", 
+                        update_callback  = self.mUpdateText,value = "10°C", 
                         parent_container = feelsLikeContainer)
                 
                 with humidityContainer:
                     ui.label("Luftfeuchte")                
                 self.clsCurrentWeatherModule.mAddField(
                         field_name       = "humidity", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
-                        update_callback  = self.mUpdateText,value      = "75%", 
+                        update_callback  = self.mUpdateText,value = "75%", 
                         parent_container = humidityContainer)
                 
                 with pressureContainer:
                     ui.label("Luftdruck").classes('text-base text-white')                
                 self.clsCurrentWeatherModule.mAddField(
                         field_name       = "pressure", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
-                        update_callback  = self.mUpdateText,value      = "1015 hPa", 
+                        update_callback  = self.mUpdateText,value = "1015 hPa", 
                         parent_container = pressureContainer)
             
            

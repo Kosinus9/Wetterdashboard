@@ -57,13 +57,12 @@ class CLS_GenericWidgetModule:
         else:
             if parent_container is not None:
                 target_container = parent_container
-            else:
+            else: 
                 target_container = self._container
+            with target_container:
+                element = element_type(value)
 
-        with target_container:
-            element = element_type(value)
-
-        self._fields[field_name] = {"element": element, "update": update_callback}
+            self._fields[field_name] = {"element": element, "update": update_callback}
 
 #######################################################################
 # Entfernt einzelne oder mehrere Anzeigefelder und behält Container und Titel bei
