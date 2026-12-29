@@ -72,12 +72,9 @@ class CLS_GenericWidgetModule:
 
         for field_name in field_names:
             if field_name not in self._fields:
-                self._clsLogger.mLog(
-                                        source  = "CLS_GenericWidgetModule.mRemoveField",
-                                        level   = "WARNING",
-                                        message = f"Unbekanntes Anzeigefeld: {field_name}"
-                                        )
-                continue                        # Überspringt nur das unbekannte Feld
+                self._clsLogger.mLog(source  = "CLS_GenericWidgetModule.mRemoveField",level = "WARNING",
+                                     message = f"Unbekanntes Anzeigefeld: {field_name}" )
+                continue    # Überspringt nur das unbekannte Feld
 
             field   = self._fields[field_name]
             element = field["element"]
@@ -91,11 +88,8 @@ class CLS_GenericWidgetModule:
         
         for field_name, value in field_updates.items():
             if field_name not in self._fields:
-                self._clsLogger.mLog(
-                                        source  = "CLS_GenericWidgetModule.mUpdateData",
-                                        level   = "WARNING",
-                                        message = f"Unbekanntes Anzeigefeld: {field_name}"
-                                        )
+                self._clsLogger.mLog(source  = "CLS_GenericWidgetModule.mUpdateData",level = "WARNING",
+                                     message = f"Unbekanntes Anzeigefeld: {field_name}")
                 continue                        # Überspringt nur das unbekannte Feld
 
             field    = self._fields[field_name]

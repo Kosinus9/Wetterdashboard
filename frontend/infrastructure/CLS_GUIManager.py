@@ -27,6 +27,8 @@ class CLS_GUIManager(CLS_GenericManager):
         super().__init__(on_event, clsLogger)
         backgroundPath                  = Path(__file__).resolve().parents[1] /"background"
         app.add_static_files('/background', str(backgroundPath))
+        self._weatherIconPath           = "/background/icons"
+
         self._stWeatherData             = None
         self._mainContainer             = None
         self._headerContainer           = None
@@ -85,7 +87,7 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
-        self.mUpdateBackground(E_WeatherBackground.NIGHT)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
+        self.mUpdateBackground(E_WeatherBackground.SUNNY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
 ############################ Module auruf ##############################################   
 #       
         self.mCitySearchModule()     
@@ -95,14 +97,11 @@ class CLS_GUIManager(CLS_GenericManager):
         self.mRight()
 
 
-
 #######################################################################
 # Prüft die Benutzereingabe und meldet eine Stadtsuche an den Application Manager
     def mUserEntry(self, cityName) -> None:
-
         if not isinstance(cityName, str):
             return
-        
         cityName = cityName.strip() # Führende und nachfolgende Leerzeichen entfernen
         if not cityName:
             return
@@ -117,11 +116,12 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt den Hauptcontainer für das Dashboard
     def mCreateMainContainer(self) -> None:
         if self._mainContainer is None:
-            self._mainContainer        = ui.column().classes('w-full')
+            self._mainContainer            = ui.column().classes('w-full')
 
             with self._mainContainer:
                 self._headerContainer      = ui.row().classes('w-full')
-                with ui.grid().classes('w-full').style('grid-template-columns: 20fr 40fr 40fr;'):
+                clsDashboardGrid           = ui.grid().classes('w-full').style('grid-template-columns: 20fr 40fr 40fr;')
+                with clsDashboardGrid:
                     self._leftContainer    = ui.column().classes('w-full')
                     self._centerContainer  = ui.column().classes('w-full')
                     self._rightContainer   = ui.column().classes('w-full')
@@ -147,66 +147,81 @@ class CLS_GUIManager(CLS_GenericManager):
 # Modul Wetterzusammenfassung
    
     def mCurrentWeatherModule(self) -> None:
+        clsModule = self.clsCurrentWeatherModule
         with self._centerContainer:
-            self.clsCurrentWeatherModule.mConfigureLayout("", "100%", "auto" ) 
-            with self.clsCurrentWeatherModule._container:
-                topContainer    = ui.column().classes('w-full')
-                middleContainer = ui.column().classes('w-full')
-                bottomContainer = ui.grid(columns=3).classes('w-full')
-                with bottomContainer:
-                    with ui.row().classes('items-center gap-2'):
-                        ui.icon('thermostat', size='32px', color='white')
-                        feelsLikeContainer = ui.column().classes('gap-0')
+            clsModule.mConfigureLayout("", "100%", "auto")
+            clsCard = clsModule._container
+        with clsCard:
+            clsCard.classes('text-white gap-0 border border-white/25')
+            headingClasses = 'text-3xl leading-tight'
+            detailClasses  = 'text-2xl leading-tight'
 
-                    with ui.row().classes('items-center gap-2'):
-                        ui.icon('water_drop', size='32px', color='white')
-                        humidityContainer = ui.column().classes('gap-0')
+            # Standort und Zeit
+            clsLocationRow = ui.row().classes('w-full no-wrap gap-2 px-2')
+            with clsLocationRow:
+                ui.icon('my_location', color='white').classes('mt-1 text-2xl')
+                clsLocationColumn = ui.column().classes('min-w-0 gap-2')
 
-                    with ui.row().classes('items-center gap-2'):
-                        ui.icon('speed', size='32px',color='white')
-                        pressureContainer = ui.column().classes('gap-0')
+            clsModule.mAddField(
+                field_name       = "location", element_type = lambda value: ui.label(value).classes(headingClasses + ' font-bold'),
+                update_callback  = self.mUpdateText, value  = "Wuppertal, Deutschland", parent_container = clsLocationColumn)
+            clsModule.mAddField(
+                field_name       = "timestamp", element_type = lambda value: ui.label(value).classes(detailClasses),
+                update_callback  = self.mUpdateText, value   = "Mardi, 29. Dez 2026 . 09:45", parent_container = clsLocationColumn)
 
-                # topContainer
-                self.clsCurrentWeatherModule.mAddField(
-                    field_name       = "location", element_type = ui.label,
-                    update_callback  = self.mUpdateText,value      = "Wuppertal, Deutschland", 
-                    parent_container = topContainer)
-                self.clsCurrentWeatherModule.mAddField(
-                    field_name       = "timestamp", element_type = ui.label,
-                    update_callback  = self.mUpdateText,value      = "Mardi, 29. Dez 2026 . 09:45", 
-                    parent_container = topContainer)
+            # Wetterbild, Temperatur und Beschreibung
+            clsWeatherRow = ui.row().classes('w-full no-wrap gap-5 px-1 pt-1 pb-4')
+            with clsWeatherRow:
+                clsIconColumn = ui.column().classes('w-1/4')
+                with clsIconColumn:
+                    ui.image(f"{self._weatherIconPath}/partly_cloudy.png").props('fit=contain :ratio=1.1')
+                clsWeatherColumn = ui.column().classes('min-w-0 gap-1 pt-1')
 
-                # middleContainer
-                self.clsCurrentWeatherModule.mAddField(
-                    field_name       = "temperature", element_type = ui.label,
-                    update_callback  = self.mUpdateText,value      = "20°C", 
-                    parent_container = middleContainer)
-                self.clsCurrentWeatherModule.mAddField(
-                    field_name       = "description", element_type = ui.label,
-                    update_callback  = self.mUpdateText,value      = "Teilweise bewölkt", 
-                    parent_container = middleContainer)
+            temperatureClasses = 'text-6xl font-bold leading-tight'
+            clsModule.mAddField(
+                field_name       = "temperature", element_type = lambda value: ui.label(value).classes(temperatureClasses),
+                update_callback  = self.mUpdateText, value     = "20°C", parent_container = clsWeatherColumn)
+            clsModule.mAddField(
+                field_name       = "description", element_type = lambda value: ui.label(value).classes(headingClasses),
+                update_callback  = self.mUpdateText, value     = "Teilweise bewölkt", parent_container = clsWeatherColumn)
 
-                # bottomContainer
-                with feelsLikeContainer:
-                    ui.label("Gefühlt")
-                self.clsCurrentWeatherModule.mAddField(
-                        field_name       = "feels_like", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
-                        update_callback  = self.mUpdateText,value      = "10°C", 
-                        parent_container = feelsLikeContainer)
-                
-                with humidityContainer:
-                    ui.label("Luftfeuchte")                
-                self.clsCurrentWeatherModule.mAddField(
-                        field_name       = "humidity", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
-                        update_callback  = self.mUpdateText,value      = "75%", 
-                        parent_container = humidityContainer)
-                
-                with pressureContainer:
-                    ui.label("Luftdruck").classes('text-base text-white')                
-                self.clsCurrentWeatherModule.mAddField(
-                        field_name       = "pressure", element_type = lambda value: ui.label(value).classes('text-xl font-bold'),
-                        update_callback  = self.mUpdateText,value      = "1015 hPa", 
-                        parent_container = pressureContainer)
+            # Drei gleich breite Messwertspalten mit gemeinsamen Trennlinien
+            valueClasses   = 'text-3xl font-bold leading-tight'
+            clsMetricsGrid = ui.grid(columns=3).classes(
+                'w-full gap-0 border-t border-white/30 divide-x divide-white/30 pt-6 pb-1')
+            with clsMetricsGrid:
+                # Gefühlt
+                clsFeelsLikeRow = ui.row().classes('items-center justify-center gap-3')
+                with clsFeelsLikeRow:
+                    ui.icon('thermostat', color='white').classes('text-3xl')
+                    clsFeelsLikeColumn = ui.column().classes('gap-2')
+                    with clsFeelsLikeColumn:
+                        ui.label("Gefühlt").classes(detailClasses)
+                    clsModule.mAddField(
+                        field_name       = "feels_like", element_type = lambda value: ui.label(value).classes(valueClasses),
+                        update_callback  = self.mUpdateText, value    = "10°C", parent_container = clsFeelsLikeColumn)
+
+                # Luftfeuchte
+                clsHumidityRow = ui.row().classes('items-center justify-center gap-3')
+                with clsHumidityRow:
+                    ui.icon('water_drop', color='white').classes('text-3xl')
+                    clsHumidityColumn = ui.column().classes('gap-2')
+                    with clsHumidityColumn:
+                        ui.label("Luftfeuchte").classes(detailClasses)
+                    clsModule.mAddField(
+                        field_name       = "humidity", element_type = lambda value: ui.label(value).classes(valueClasses),
+                        update_callback  = self.mUpdateText, value  = "75%", parent_container = clsHumidityColumn)
+
+                # Luftdruck
+                clsPressureRow = ui.row().classes('items-center justify-center gap-3')
+                with clsPressureRow:
+                    ui.icon('speed', color='white').classes('text-3xl')
+                    clsPressureColumn = ui.column().classes('gap-2')
+                    with clsPressureColumn:
+                        ui.label("Luftdruck").classes(detailClasses)
+                    clsModule.mAddField(
+                        field_name       = "pressure", element_type = lambda value: ui.label(value).classes(valueClasses),
+                        update_callback  = self.mUpdateText, value  = "1015 hPa", parent_container = clsPressureColumn)
             
            
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
@@ -264,8 +279,9 @@ class CLS_GUIManager(CLS_GenericManager):
             case _:
                 return
             
-        ui.query('body').style( f'background-image:     url("/background/{image}");'
-                                'background-size:       cover;''background-position: center;'
-                                'background-repeat:     no-repeat;'
-                                'background-attachment: fixed;''min-height: 100vh;')        
+        ui.query('body').style(f'background-image:     url("/background/{image}");'
+                               'background-size:       cover;''background-position: center;'
+                               'background-repeat:     no-repeat;'
+                               'background-attachment: fixed;'
+                               'min-height:            100vh;')        
 
