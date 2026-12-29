@@ -5,7 +5,6 @@
 .venv/
 __pycache__/
 *.log
-*.png
 *.jpg
 *.jpeg
 *.webp
