@@ -116,11 +116,11 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt den Hauptcontainer für das Dashboard
     def mCreateMainContainer(self) -> None:
         if self._mainContainer is None:
-            self._mainContainer            = ui.column().classes('w-full')
+            self._mainContainer            = ui.column().classes('w-full text-white gap-2 items-center')
 
             with self._mainContainer:
                 self._headerContainer      = ui.row().classes('w-full')
-                clsDashboardGrid           = ui.grid().classes('w-full').style('grid-template-columns: 20fr 40fr 40fr;')
+                clsDashboardGrid           = ui.grid().classes('w-full').style('grid-template-columns: 15fr 45fr 40fr;')
                 with clsDashboardGrid:
                     self._leftContainer    = ui.column().classes('w-full')
                     self._centerContainer  = ui.column().classes('w-full')
@@ -136,15 +136,17 @@ class CLS_GUIManager(CLS_GenericManager):
                 clsHeaderRow = ui.row().classes('w-full items-center no-wrap')
                 with clsHeaderRow:
                     clsLogoContainer = ui.row().classes('w-1/5 items-center justify-start no-wrap gap-2')
-                    clsSearchContainer = ui.column().classes('w-4/5')
+                    clsSearchContainer = ui.row().classes('w-4/5 items-center no-wrap gap-2')
                     with clsLogoContainer:
                         self._logo = ui.image('/background/icons/partly_cloudy.png').classes('w-16')
                         ui.label('Wetter').classes('text-3xl font-bold text-white')
                 with clsSearchContainer:
                      def mCreateCityInput(value):
                         cityInput = ui.input(placeholder = "Stadt suchen", 
-                                     value       = value).props("outlined rounded dense dark").classes("w-full")
+                                     value = value).props("outlined rounded dense dark").classes("w-full")
                         cityInput.on("keydown.enter", lambda: self.mUserEntry(cityInput.value))
+                        ui.button( icon = "search", on_click = lambda: self.mUserEntry(cityInput.value)).props("round flat color=white")
+                        ui.button(icon = "my_location").props("round flat color=white")
                         return cityInput
 
         self.clsCitySearchModule.mAddField(field_name      = "city_search", element_type = mCreateCityInput,
@@ -238,7 +240,7 @@ class CLS_GUIManager(CLS_GenericManager):
 # Modul Wetterzusammenfassung
     def mLeftModule(self) -> None:
         with self._leftContainer:
-            self.clsLeftModule.mConfigureLayout("Links", "100%", "auto" ) 
+            self.clsLeftModule.mConfigureLayout("Suchverlauf", "100%", "auto" ) 
             self.clsLeftModule._container.classes('border-0 bg-transparent shadow-none backdrop-blur-none')
 
             self.clsLeftModule.mAddField(field_name       = "Heute", element_type  = ui.label,
