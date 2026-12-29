@@ -87,7 +87,7 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
-        self.mUpdateBackground(E_WeatherBackground.SUNNY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
+        self.mUpdateBackground(E_WeatherBackground.RAINY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
 ############################ Module auruf ##############################################   
 #       
         self.mCitySearchModule()     
@@ -129,18 +129,27 @@ class CLS_GUIManager(CLS_GenericManager):
 #######################################################################
 # Erstellt das Stadtsuchmodul und verarbeitet die Benutzereingabe
     def mCitySearchModule(self) -> None:
-        with self._headerContainer:
-            self.clsCitySearchModule.mConfigureLayout("Stadtsuchen","100%","auto")
-            def mCreateCityInput(value):
-                cityInput = ui.input(placeholder = "Stadt suchen", 
-                                     value       = value).props("outlined rounded dense").classes("w-full")
-                cityInput.on("keydown.enter", lambda: self.mUserEntry(cityInput.value))
-                return cityInput
+        with self._headerContainer: #border-0 bg-transparent shadow-none backdrop-blur-none
+            self.clsCitySearchModule.mConfigureLayout("", "100%", "auto" )
+            self.clsCitySearchModule._container.classes('border-0 bg-transparent shadow-none backdrop-blur-none')
+            with self.clsCitySearchModule._container:
+                clsHeaderRow = ui.row().classes('w-full items-center no-wrap')
+                with clsHeaderRow:
+                    clsLogoContainer = ui.row().classes('w-1/5 items-center justify-start no-wrap gap-2')
+                    clsSearchContainer = ui.column().classes('w-4/5')
+                    with clsLogoContainer:
+                        self._logo = ui.image('/background/icons/partly_cloudy.png').classes('w-16')
+                        ui.label('Wetter').classes('text-3xl font-bold text-white')
+                with clsSearchContainer:
+                     def mCreateCityInput(value):
+                        cityInput = ui.input(placeholder = "Stadt suchen", 
+                                     value       = value).props("outlined rounded dense dark").classes("w-full")
+                        cityInput.on("keydown.enter", lambda: self.mUserEntry(cityInput.value))
+                        return cityInput
 
         self.clsCitySearchModule.mAddField(field_name      = "city_search", element_type = mCreateCityInput,
-                                           update_callback = lambda element,
-                                           value:          element.set_value(value), 
-                                           value           = "")
+                                           update_callback = lambda element,value: element.set_value(value),
+                                           value = "", parent_container = clsSearchContainer)
 
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
@@ -152,7 +161,7 @@ class CLS_GUIManager(CLS_GenericManager):
             clsModule.mConfigureLayout("", "100%", "auto")
             clsCard = clsModule._container
         with clsCard:
-            clsCard.classes('text-white gap-0 border border-white/25')
+            clsCard.classes('border-0 bg-transparent shadow-none backdrop-blur-none')
             headingClasses = 'text-3xl leading-tight'
             detailClasses  = 'text-2xl leading-tight'
 
@@ -170,7 +179,7 @@ class CLS_GUIManager(CLS_GenericManager):
                 update_callback  = self.mUpdateText, value   = "Mardi, 29. Dez 2026 . 09:45", parent_container = clsLocationColumn)
 
             # Wetterbild, Temperatur und Beschreibung
-            clsWeatherRow = ui.row().classes('w-full no-wrap gap-5 px-1 pt-1 pb-4')
+            clsWeatherRow     = ui.row().classes('w-full no-wrap gap-5 px-1 pt-1 pb-4')
             with clsWeatherRow:
                 clsIconColumn = ui.column().classes('w-1/4')
                 with clsIconColumn:
@@ -230,7 +239,8 @@ class CLS_GUIManager(CLS_GenericManager):
     def mLeftModule(self) -> None:
         with self._leftContainer:
             self.clsLeftModule.mConfigureLayout("Links", "100%", "auto" ) 
-             
+            self.clsLeftModule._container.classes('border-0 bg-transparent shadow-none backdrop-blur-none')
+
             self.clsLeftModule.mAddField(field_name       = "Heute", element_type  = ui.label,
                                          update_callback  = self.mUpdateText,value = "Gut: 20°C")
 
@@ -246,7 +256,8 @@ class CLS_GUIManager(CLS_GenericManager):
     def mCenter(self) -> None:
         with self._centerContainer:
             self.clsCenterModule.mConfigureLayout("Center", "100%", "auto" ) 
-             
+            self.clsCenterModule._container.classes('border-0 bg-transparent shadow-none backdrop-blur-none')
+
             self.clsCenterModule.mAddField(field_name      = "Stündliche Vorhersage",element_type = ui.label,
                                            update_callback = self.mUpdateText,value = "Temperatur: 20°C")
 
@@ -256,7 +267,8 @@ class CLS_GUIManager(CLS_GenericManager):
     def mRight(self) -> None:
         with self._rightContainer:
             self.clsRightModule.mConfigureLayout("Right", "100%", "auto" ) 
-             
+            self.clsRightModule._container.classes('border-0 bg-transparent shadow-none backdrop-blur-none')
+            
             self.clsRightModule.mAddField(field_name      = "wind_speed",element_type = ui.label,
                                           update_callback = self.mUpdateText, value = "Windgeschwindigkeit: 12 Km/h")
 
