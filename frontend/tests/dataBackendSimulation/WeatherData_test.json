@@ -1,6 +1,6 @@
 {
   "LocationData": {
-    "city_name": "Iserlohn",
+    "city_name": "Rosenheim",
     "country": "Deutschland",
     "region": "Nordrhein-Westfalen",
     "latitude": 51.375,
@@ -8,12 +8,12 @@
     "timezone": "Europe/Berlin"
   },
   "CurrentWeather": {
-    "timestamp": "2026-12-25T12:00:00+01:00",
-    "temperature": 4.2,
-    "feels_like": 1.0,
+    "timestamp": "2026-12-25 12:00",
+    "temperature": 20,
+    "feels_like": 10.0,
     "humidity": 82,
     "description": "Bewölkt",
-    "weather_code": 3,
+    "weather_code": "sunny",
     "is_day": true,
     "pressure": 101800,
     "visibility": 10000,

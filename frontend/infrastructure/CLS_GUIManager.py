@@ -28,7 +28,12 @@ class CLS_GUIManager(CLS_GenericManager):
         backgroundPath                  = Path(__file__).resolve().parents[1] /"background"
         app.add_static_files('/background', str(backgroundPath))
         self._weatherIconPath           = "/background/icons"
-
+        # Zuordnung der Wetterbedingungen zu den Wettersymbolen
+        self._weatherIconMapping = { "sunny": "sunny.png", "partly_cloudy": "partly_cloudy.png", "cloudy": "cloudy.png",
+                                     "overcast": "overcast.png", "light_rain": "light_rain.png", "rain": "rain.png",
+                                     "heavy_rain": "heavy_rain.png", "thunderstorm": "thunderstorm.png", "fog": "fog.png",
+                                     "snow": "snow.png", "sleet": "sleet.png", "windy": "windy.png"}
+        
         self._stWeatherData             = None
         self._mainContainer             = None
         self._headerContainer           = None
@@ -63,8 +68,8 @@ class CLS_GUIManager(CLS_GenericManager):
                 self.mCreateDashboard()
 
             case E_GUICommandType.UPDATE_GUI:
-                pass
-
+                self.mCentralUpdateData()
+                pass 
             case E_GUICommandType.SHOW_LOADING:
                 pass
 
@@ -87,15 +92,16 @@ class CLS_GUIManager(CLS_GenericManager):
 # Erstellt das Hauptdashboard und aufruf der untergeordneten Module
     def mCreateDashboard(self) -> None:
         self.mCreateMainContainer()
-        self.mUpdateBackground(E_WeatherBackground.RAINY)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
+        self.mUpdateBackground(E_WeatherBackground.NIGHT)  # Setzt den Hintergrund auf Nacht, bis neue Daten empfangen werden
 ############################ Module auruf ##############################################   
 #       
-        self.mCitySearchModule()     
+        self.mCitySearchModule()
         self.mCurrentWeatherModule()
+        self.mCentralUpdateData()    
         self.mLeftModule()
         self.mCenter()
         self.mRight()
-
+        self.mCentralUpdateData()
 
 #######################################################################
 # Prüft die Benutzereingabe und meldet eine Stadtsuche an den Application Manager
@@ -156,7 +162,6 @@ class CLS_GUIManager(CLS_GenericManager):
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 # Modul Wetterzusammenfassung
-   
     def mCurrentWeatherModule(self) -> None:
         clsModule = self.clsCurrentWeatherModule
         with self._centerContainer:
@@ -185,7 +190,7 @@ class CLS_GUIManager(CLS_GenericManager):
             with clsWeatherRow:
                 clsIconColumn = ui.column().classes('w-1/4')
                 with clsIconColumn:
-                    ui.image(f"{self._weatherIconPath}/partly_cloudy.png").props('fit=contain :ratio=1.1')
+                    self._currentWeatherIcon = ui.image(f"{self._weatherIconPath}/partly_cloudy.png").props('fit=contain :ratio=1.1')
                 clsWeatherColumn = ui.column().classes('min-w-0 gap-1 pt-1')
 
             temperatureClasses = 'text-6xl font-bold leading-tight'
@@ -234,7 +239,6 @@ class CLS_GUIManager(CLS_GenericManager):
                         field_name       = "pressure", element_type = lambda value: ui.label(value).classes(valueClasses),
                         update_callback  = self.mUpdateText, value  = "1015 hPa", parent_container = clsPressureColumn)
             
-           
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST 
 ######## MODULE TEST ####### MODULE TEST ####### MODULE TEST ##### MODULE TEST ###### MODULE TEST
 # Modul Wetterzusammenfassung
@@ -299,3 +303,38 @@ class CLS_GUIManager(CLS_GenericManager):
                                'background-attachment: fixed;'
                                'min-height:            100vh;')        
 
+#######################################################################
+#
+    def mUpdateWeatherIcons(self,iconPath: str) -> None:
+        self._logo.set_source(iconPath)
+        self._currentWeatherIcon.set_source(iconPath)
+
+#######################################################################
+# 
+    def mUpdateCurrentWeatherData(self) -> None:
+        if self._stWeatherData is None:
+           return 
+        stCurrentWeatherData = self._stWeatherData.stCurrentWeatherData
+        stLocationData       = self._stWeatherData.stLocationData
+        fieldUpdates         = {"location":    f"{stLocationData.city_name}, {stLocationData.country}",
+                                "timestamp":   f"{stCurrentWeatherData.timestamp}",
+                                "temperature": f"{stCurrentWeatherData.temperature}°C",
+                                "description": f"{stCurrentWeatherData.description}",
+                                "humidity":    f"{stCurrentWeatherData.humidity}%",
+                                "feels_like":  f"{stCurrentWeatherData.feels_like}°C",
+                                "pressure":    f"{stCurrentWeatherData.pressure/100} hPa"}
+ 
+        self.clsCurrentWeatherModule.mUpdateData(fieldUpdates)
+#######################################################################
+#
+    def mCentralUpdateData(self) -> None:
+        if self._stWeatherData is None:
+            return
+        
+        weatherCondition = self._stWeatherData.stCurrentWeatherData.weather_code
+        #weatherCondition = "snow"
+        iconName = self._weatherIconMapping[weatherCondition]
+        iconPath = f"{self._weatherIconPath}/{iconName}"
+        self.mUpdateWeatherIcons(iconPath)
+
+        self.mUpdateCurrentWeatherData()

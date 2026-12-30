@@ -10,7 +10,7 @@ class ST_CurrentWeatherData:
     humidity:                   float            # Luftfeuchtigkeit
     feels_like:                 float            # gefühlte Temperatur
     description:                str              # Wetterbeschreibung
-    weather_code:               int              # Wettercode
+    weather_code:               str              # Wettercode
     is_day:                     bool             # Tageszeit (True = Tag, False = Nacht)
     pressure:                   float            # Luftdruck
     visibility:                 float            # Sichtweite
