@@ -325,6 +325,7 @@ class CLS_GUIManager(CLS_GenericManager):
                                 "pressure":    f"{stCurrentWeatherData.pressure/100} hPa"}
  
         self.clsCurrentWeatherModule.mUpdateData(fieldUpdates)
+        
 #######################################################################
 #
     def mCentralUpdateData(self) -> None:
